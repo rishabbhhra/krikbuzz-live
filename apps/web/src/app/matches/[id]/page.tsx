@@ -69,6 +69,11 @@ export default function MatchCentrePage() {
 
   const lastSeqRef = useRef<number>(0);
   const reconnectAttemptRef = useRef<number>(0);
+  const userRef = useRef(user);
+
+  useEffect(() => {
+    userRef.current = user;
+  }, [user]);
 
   const loadMatchData = useCallback(async () => {
     try {
@@ -180,7 +185,7 @@ export default function MatchCentrePage() {
 
           if (data.type === 'leaderboard') {
             setLeaderboard(data.entries);
-            if (user) {
+            if (userRef.current) {
               apiFetch<{ predictions: PredictionDTO[] }>(`/api/matches/${matchId}/predictions/me`)
                 .then((res) => setMyPredictions(res.predictions))
                 .catch(() => {});
@@ -211,7 +216,7 @@ export default function MatchCentrePage() {
       if (reconnectTimer) clearTimeout(reconnectTimer);
       ws?.close();
     };
-  }, [loading, matchId, user]);
+  }, [loading, matchId]);
 
   // Group recent balls by over for the over-by-over visual
   const recentOvers = useMemo(() => {

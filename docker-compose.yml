@@ -36,13 +36,13 @@ services:
       PORT: 4000
       DATABASE_URL: postgresql://postgres:postgres@postgres:5432/krikbuzz_live?schema=public
       REDIS_URL: redis://redis:6379
-      JWT_SECRET: ${JWT_SECRET:-change-me-to-a-strong-random-secret-at-least-32-chars}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set in environment}
       CORS_ORIGIN: http://localhost:3000
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       SIMULATOR_INTERVAL_MS: 3000
       SIMULATOR_AUTO_START: "true"
-      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@krikbuzz.live}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-AdminPassword123!}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?ADMIN_EMAIL must be set in environment}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?ADMIN_PASSWORD must be set in environment}
     ports:
       - "4000:4000"
     depends_on:

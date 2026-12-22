@@ -32,26 +32,37 @@ export const TEAM_B_LINEUP = [
 ];
 
 async function main() {
-  const adminEmail = process.env.ADMIN_EMAIL || 'admin@krikbuzz.live';
-  const adminPassword = process.env.ADMIN_PASSWORD || 'AdminPassword123!';
-  const adminName = process.env.ADMIN_NAME || 'Krikbuzz Admin';
+  const adminEmail = process.env.ADMIN_EMAIL?.trim();
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  const adminName = process.env.ADMIN_NAME?.trim() || 'Krikbuzz Admin';
 
-  const adminHash = await bcrypt.hash(adminPassword, 10);
+  if (adminEmail && adminPassword) {
+    if (adminPassword.length < 12) {
+      throw new Error('ADMIN_PASSWORD must be at least 12 characters.');
+    }
+    const adminHash = await bcrypt.hash(adminPassword, 10);
 
-  await prisma.user.upsert({
-    where: { email: adminEmail },
-    update: {
-      name: adminName,
-      role: UserRole.ADMIN,
-      passwordHash: adminHash,
-    },
-    create: {
-      email: adminEmail,
-      name: adminName,
-      passwordHash: adminHash,
-      role: UserRole.ADMIN,
-    },
-  });
+    await prisma.user.upsert({
+      where: { email: adminEmail.toLowerCase() },
+      update: {
+        name: adminName,
+        role: UserRole.ADMIN,
+        passwordHash: adminHash,
+      },
+      create: {
+        email: adminEmail.toLowerCase(),
+        name: adminName,
+        passwordHash: adminHash,
+        role: UserRole.ADMIN,
+      },
+    });
+    console.log(`Seeded admin user: ${adminEmail.toLowerCase()}`);
+  } else {
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('ADMIN_EMAIL and ADMIN_PASSWORD must be explicitly set when seeding in production.');
+    }
+    console.warn('[Seed] ADMIN_EMAIL or ADMIN_PASSWORD not set — skipping admin account creation.');
+  }
 
   const demoFanHash = await bcrypt.hash('password123', 10);
   await prisma.user.upsert({

@@ -78,10 +78,10 @@ docker compose up --build
    npm run dev
    ```
 
-## Default Seed Accounts
+## Seed Accounts & Admin Provisioning
 
-- **Fan**: `fan@example.com` / `password123`
-- **Admin**: `admin@krikbuzz.live` / `AdminPassword123!` (configurable via `ADMIN_EMAIL` / `ADMIN_PASSWORD`)
+- **Demo Fan**: `fan@example.com` / `password123` (non-privileged fan account for evaluation)
+- **Admin**: No default admin password is shipped. Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (>= 12 chars) in `.env` before running `npm run prisma:seed`.
 
 ## Testing
 
