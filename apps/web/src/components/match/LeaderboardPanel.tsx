@@ -46,12 +46,12 @@ export function LeaderboardPanel({ entries, loading }: LeaderboardPanelProps) {
             {topThree.map((entry, idx) => (
               <div
                 key={entry.userId}
-                className={`rounded-lg border p-2.5 text-center ${
+                className={`rounded-lg border border-t-2 p-2.5 text-center ${
                   idx === 0
-                    ? 'border-amber-500/40 bg-amber-950/20'
+                    ? 'border-amber-500/40 border-t-amber-400 bg-amber-950/20'
                     : idx === 1
-                    ? 'border-slate-600/50 bg-slate-900/70'
-                    : 'border-amber-800/40 bg-slate-900/50'
+                    ? 'border-slate-600/50 border-t-slate-300 bg-slate-900/70'
+                    : 'border-amber-800/40 border-t-amber-600 bg-slate-900/50'
                 }`}
               >
                 <div className="flex items-center justify-center gap-1 text-xs font-bold">

@@ -69,6 +69,9 @@ export default function MatchCentrePage() {
   const [wsStatus, setWsStatus] = useState<WsStatus>('connecting');
   const [latestSeq, setLatestSeq] = useState<number>(0);
   const [replayedNotice, setReplayedNotice] = useState<number | null>(null);
+  const [eventFlash, setEventFlash] = useState<{ label: string; tone: 'four' | 'six' | 'wicket' } | null>(null);
+  const [mobileTab, setMobileTab] = useState<'feed' | 'predict' | 'social'>('feed');
+  const [showStickyTicker, setShowStickyTicker] = useState(false);
 
   const lastSeqRef = useRef<number>(0);
   const reconnectAttemptRef = useRef<number>(0);
@@ -77,6 +80,12 @@ export default function MatchCentrePage() {
   useEffect(() => {
     userRef.current = user;
   }, [user]);
+
+  useEffect(() => {
+    const onScroll = () => setShowStickyTicker(window.scrollY > 220);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const loadMatchData = useCallback(async () => {
     try {
@@ -164,6 +173,17 @@ export default function MatchCentrePage() {
             lastSeqRef.current = data.seq;
             setLatestSeq(data.seq);
 
+            if (data.ball.isWicket) {
+              setEventFlash({ label: 'WICKET!', tone: 'wicket' });
+              setTimeout(() => setEventFlash(null), 2400);
+            } else if (data.ball.isSix) {
+              setEventFlash({ label: 'MAXIMUM 6!', tone: 'six' });
+              setTimeout(() => setEventFlash(null), 2400);
+            } else if (data.ball.isFour) {
+              setEventFlash({ label: 'FOUR!', tone: 'four' });
+              setTimeout(() => setEventFlash(null), 2400);
+            }
+
             setScore(data.score);
             if (data.battingStats) setBattingStats(data.battingStats);
             if (data.bowlingStats) setBowlingStats(data.bowlingStats);
@@ -250,6 +270,31 @@ export default function MatchCentrePage() {
 
   const reversedBalls = useMemo(() => [...balls].reverse().slice(0, 40), [balls]);
 
+  const activeBatters = useMemo(
+    () => battingStats.filter((b) => b.isAtCrease && !b.isOut),
+    [battingStats]
+  );
+  const currentBowler = useMemo(
+    () => bowlingStats.find((b) => b.isCurrentBowler) ?? null,
+    [bowlingStats]
+  );
+
+  const scoringBreakdown = useMemo(() => {
+    if (!score) return { dots: 0, singles: 0, fours: 0, sixes: 0, total: 0 };
+    const innBalls = balls.filter((b) => b.inningsNumber === score.inningsNumber);
+    let dots = 0;
+    let singles = 0;
+    let fours = 0;
+    let sixes = 0;
+    for (const b of innBalls) {
+      if (b.isSix) sixes += 1;
+      else if (b.isFour) fours += 1;
+      else if (b.totalRuns === 0) dots += 1;
+      else singles += 1;
+    }
+    return { dots, singles, fours, sixes, total: innBalls.length };
+  }, [balls, score]);
+
   if (loading) {
     return (
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 space-y-6 animate-pulse">
@@ -281,8 +326,37 @@ export default function MatchCentrePage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-6 space-y-6">
+      {/* Sticky Broadcast Score Ticker */}
+      {showStickyTicker && score && (
+        <div className="fixed top-16 inset-x-0 z-30 border-b border-emerald-500/30 bg-[#070b14]/95 backdrop-blur-md shadow-lg">
+          <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 py-2 text-xs">
+            <div className="flex items-center gap-3">
+              <span className="inline-flex items-center gap-1.5 font-bold text-emerald-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                {score.battingTeam}
+              </span>
+              <span className="font-bold tabular-nums text-white text-sm">
+                {score.totalRuns}/{score.wickets}
+              </span>
+              <span className="tabular-nums text-slate-400">({score.oversDisplay} ov)</span>
+              <span className="hidden sm:inline text-slate-400">• CRR {score.runRate.toFixed(2)}</span>
+            </div>
+            <div className="flex items-center gap-2 text-slate-300">
+              {currentBowler && (
+                <span className="hidden md:inline text-slate-400">
+                  Bowl: <strong className="text-slate-200">{currentBowler.playerName}</strong>
+                </span>
+              )}
+              <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-300">
+                seq #{latestSeq}
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Match Header + Live Scoreboard */}
-      <section className="rounded-xl border border-slate-800 bg-gradient-to-br from-[#0d1523] to-[#0a121e] p-5 sm:p-6 shadow-xl space-y-5">
+      <section className="relative overflow-hidden rounded-xl border border-slate-800 bg-[#0b1320] pitch-turf-bg p-5 sm:p-6 shadow-xl space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
@@ -353,13 +427,26 @@ export default function MatchCentrePage() {
               <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                 Innings {score.inningsNumber} • <span className="text-emerald-400">{score.battingTeam}</span> batting vs {score.bowlingTeam}
               </div>
-              <div className="flex items-baseline gap-3">
+              <div className="flex items-baseline gap-3 flex-wrap">
                 <span className="text-4xl sm:text-5xl font-bold tabular-nums text-white">
                   {score.totalRuns}/{score.wickets}
                 </span>
                 <span className="text-xl font-medium tabular-nums text-slate-400">
                   ({score.oversDisplay} / {score.maxOvers} ov)
                 </span>
+                {eventFlash && (
+                  <span
+                    className={`animate-flash-event rounded-md px-2.5 py-1 text-xs font-extrabold uppercase tracking-wider border ${
+                      eventFlash.tone === 'wicket'
+                        ? 'bg-rose-500/20 border-rose-500/60 text-rose-300'
+                        : eventFlash.tone === 'six'
+                        ? 'bg-amber-500/20 border-amber-500/60 text-amber-300'
+                        : 'bg-emerald-500/20 border-emerald-500/60 text-emerald-300'
+                    }`}
+                  >
+                    {eventFlash.label}
+                  </span>
+                )}
               </div>
               {reversedBalls[0] && (
                 <div className="pt-1 text-xs text-slate-400">
@@ -447,9 +534,97 @@ export default function MatchCentrePage() {
         )}
       </section>
 
+      {/* Live Crease Duel + Scoring Breakdown */}
+      {(activeBatters.length > 0 || currentBowler) && (
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          {activeBatters.slice(0, 2).map((b) => (
+            <div
+              key={b.id}
+              className={`rounded-xl border p-3.5 flex items-center justify-between ${
+                b.isOnStrike
+                  ? 'border-emerald-500/40 bg-emerald-950/20'
+                  : 'border-slate-800 bg-[#0d1523]'
+              }`}
+            >
+              <div>
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
+                  <span>{b.playerName}</span>
+                  {b.isOnStrike && (
+                    <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">
+                      STRIKE
+                    </span>
+                  )}
+                </div>
+                <div className="text-[11px] text-slate-400 mt-0.5">
+                  {b.fours}x4 • {b.sixes}x6 • SR {b.strikeRate.toFixed(1)}
+                </div>
+              </div>
+              <div className="text-right">
+                <span className="text-xl font-bold tabular-nums text-white">{b.runs}</span>
+                <span className="text-xs text-slate-400 ml-1">({b.balls})</span>
+              </div>
+            </div>
+          ))}
+          {currentBowler && (
+            <div className="rounded-xl border border-slate-800 bg-[#0d1523] p-3.5 flex items-center justify-between">
+              <div>
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
+                  <span>{currentBowler.playerName}</span>
+                  <span className="rounded bg-sky-500/15 border border-sky-500/30 px-1.5 py-0.5 text-[10px] font-bold text-sky-300">
+                    BOWLING
+                  </span>
+                </div>
+                <div className="text-[11px] text-slate-400 mt-0.5">
+                  Econ {currentBowler.economy.toFixed(2)} • Maidens {currentBowler.maidens}
+                </div>
+              </div>
+              <div className="text-right">
+                <span className="text-xl font-bold tabular-nums text-emerald-400">
+                  {currentBowler.wickets}-{currentBowler.runsConceded}
+                </span>
+                <span className="text-xs text-slate-400 ml-1">
+                  ({currentBowler.overs}.{currentBowler.ballsInOver})
+                </span>
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Mobile Tab Switcher */}
+      <div className="lg:hidden grid grid-cols-3 gap-1.5 rounded-xl border border-slate-800 bg-[#0d1523] p-1">
+        <button
+          type="button"
+          onClick={() => setMobileTab('feed')}
+          className={`rounded-lg py-2 text-xs font-semibold transition-colors ${
+            mobileTab === 'feed' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'
+          }`}
+        >
+          Scorecard &amp; Feed
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobileTab('predict')}
+          className={`rounded-lg py-2 text-xs font-semibold transition-colors ${
+            mobileTab === 'predict' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'
+          }`}
+        >
+          Predict &amp; Ranks
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobileTab('social')}
+          className={`rounded-lg py-2 text-xs font-semibold transition-colors ${
+            mobileTab === 'social' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'
+          }`}
+        >
+          Chat &amp; Ask AI
+        </button>
+      </div>
+
       {/* Main Grid: Scorecards + Commentary (Left 8 cols) | Predictions + Leaderboard + Chat + Ask AI (Right 4 cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-8 space-y-6">
+        <div className={`lg:col-span-8 space-y-6 ${mobileTab === 'feed' ? 'block' : 'hidden lg:block'}`}>
           {/* Batting Scorecard */}
           <div className="rounded-xl border border-slate-800 bg-[#0d1523] p-5 space-y-3">
             <h2 className="text-sm font-semibold text-white">Batting Scorecard</h2>
@@ -536,11 +711,24 @@ export default function MatchCentrePage() {
             </div>
           </div>
 
-          {/* Over-by-Over Runs Chart */}
-          <div className="rounded-xl border border-slate-800 bg-[#0d1523] p-5 space-y-3">
-            <div className="flex items-center gap-2">
-              <BarChart3 className="h-4 w-4 text-emerald-400" />
-              <h2 className="text-sm font-semibold text-white">Runs Per Over</h2>
+          {/* Over-by-Over Runs Chart & Scoring Breakdown */}
+          <div className="rounded-xl border border-slate-800 bg-[#0d1523] p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <BarChart3 className="h-4 w-4 text-emerald-400" />
+                <h2 className="text-sm font-semibold text-white">Innings Analytics</h2>
+              </div>
+              {scoringBreakdown.total > 0 && (
+                <div className="flex items-center gap-2 text-[11px] text-slate-400">
+                  <span>Dots: <strong className="text-slate-200">{scoringBreakdown.dots}</strong></span>
+                  <span>•</span>
+                  <span>1s–3s: <strong className="text-slate-200">{scoringBreakdown.singles}</strong></span>
+                  <span>•</span>
+                  <span>4s: <strong className="text-emerald-400">{scoringBreakdown.fours}</strong></span>
+                  <span>•</span>
+                  <span>6s: <strong className="text-amber-400">{scoringBreakdown.sixes}</strong></span>
+                </div>
+              )}
             </div>
             <RunRateChart balls={balls} currentInnings={score?.inningsNumber ?? 1} />
           </div>
@@ -659,22 +847,26 @@ export default function MatchCentrePage() {
 
         {/* Right Sidebar: Predictions, Leaderboard, Fan Chat, Ask the Match */}
         <div className="lg:col-span-4 space-y-6">
-          <PredictionPanel
-            matchId={matchId}
-            score={score}
-            predictions={myPredictions}
-            onPredictionCreated={(p) => setMyPredictions((prev) => [p, ...prev])}
-          />
-          <AskMatchPanel matchId={matchId} />
-          <LeaderboardPanel entries={leaderboard} />
-          <FanChatPanel
-            matchId={matchId}
-            messages={chatMessages}
-            wsStatus={wsStatus}
-            onMessageSent={(msg) =>
-              setChatMessages((prev) => (prev.some((m) => m.id === msg.id) ? prev : [...prev, msg]))
-            }
-          />
+          <div className={`space-y-6 ${mobileTab === 'predict' ? 'block' : 'hidden lg:block'}`}>
+            <PredictionPanel
+              matchId={matchId}
+              score={score}
+              predictions={myPredictions}
+              onPredictionCreated={(p) => setMyPredictions((prev) => [p, ...prev])}
+            />
+            <LeaderboardPanel entries={leaderboard} />
+          </div>
+          <div className={`space-y-6 ${mobileTab === 'social' ? 'block' : 'hidden lg:block'}`}>
+            <AskMatchPanel matchId={matchId} />
+            <FanChatPanel
+              matchId={matchId}
+              messages={chatMessages}
+              wsStatus={wsStatus}
+              onMessageSent={(msg) =>
+                setChatMessages((prev) => (prev.some((m) => m.id === msg.id) ? prev : [...prev, msg]))
+              }
+            />
+          </div>
         </div>
       </div>
     </div>

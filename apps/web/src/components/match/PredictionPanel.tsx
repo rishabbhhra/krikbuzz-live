@@ -8,10 +8,10 @@ import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
 import { ApiError, apiFetch } from '@/lib/api';
 
-const BUCKET_OPTIONS: Array<{ value: PredictionBucket; label: string; hint: string }> = [
-  { value: '0-5', label: '0–5 Runs', hint: 'Tight over / wicket' },
-  { value: '6-10', label: '6–10 Runs', hint: 'Balanced scoring' },
-  { value: '11+', label: '11+ Runs', hint: 'Big hitting over' },
+const BUCKET_OPTIONS: Array<{ value: PredictionBucket; label: string; hint: string; accent: string }> = [
+  { value: '0-5', label: '0–5 Runs', hint: 'Tight / wicket', accent: 'hover:border-sky-500/60 hover:bg-sky-950/30' },
+  { value: '6-10', label: '6–10 Runs', hint: 'Balanced over', accent: 'hover:border-emerald-500/60 hover:bg-emerald-950/30' },
+  { value: '11+', label: '11+ Runs', hint: 'Power hitting', accent: 'hover:border-amber-500/60 hover:bg-amber-950/30' },
 ];
 
 interface PredictionPanelProps {
@@ -96,6 +96,28 @@ export function PredictionPanel({
         </span>
       </div>
 
+      {/* Visual 6-ball current over tracker */}
+      <div className="flex items-center justify-between rounded-lg border border-slate-800/80 bg-slate-900/50 px-3 py-2">
+        <span className="text-[11px] font-medium text-slate-400">
+          Over {score.overs + 1} Progress
+        </span>
+        <div className="flex items-center gap-1.5" aria-label={`Over ${score.overs + 1}: ${score.ballsInOver} of 6 legal balls bowled`}>
+          {Array.from({ length: 6 }, (_, i) => (
+            <span
+              key={i}
+              className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                i < score.ballsInOver
+                  ? 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.6)]'
+                  : 'border border-slate-600 bg-slate-950'
+              }`}
+            />
+          ))}
+          <span className="ml-1 font-mono text-[11px] text-slate-300">
+            {score.ballsInOver}/6
+          </span>
+        </div>
+      </div>
+
       {!user ? (
         <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-4 text-center space-y-2">
           <p className="text-xs text-slate-400">
@@ -153,7 +175,7 @@ export function PredictionPanel({
                 type="button"
                 disabled={submitting}
                 onClick={() => handlePredict(opt.value)}
-                className="flex flex-col items-center rounded-lg border border-slate-700 bg-slate-900/80 px-2.5 py-3 text-center hover:border-emerald-500/60 hover:bg-emerald-950/30 disabled:opacity-50 transition-colors"
+                className={`flex flex-col items-center rounded-lg border border-slate-700 bg-slate-900/80 px-2.5 py-3 text-center disabled:opacity-50 transition-all ${opt.accent}`}
               >
                 {submitting ? (
                   <Loader2 className="h-4 w-4 animate-spin text-emerald-400" />
