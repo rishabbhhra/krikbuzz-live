@@ -466,3 +466,161 @@ STRICT RULES:
     facts,
   };
 }
+
+export interface InningsSummaryInput {
+  inningsNumber: number;
+  battingTeam: string;
+  bowlingTeam: string;
+  totalRuns: number;
+  wickets: number;
+  oversDisplay: string;
+  runRate: number;
+  target: number | null;
+  topBatter: { playerName: string; runs: number; balls: number; fours: number; sixes: number } | null;
+  topBowler: { playerName: string; wickets: number; runsConceded: number; oversDisplay: string } | null;
+  boundariesCount: number;
+}
+
+export function buildDeterministicInningsSummary(input: InningsSummaryInput): {
+  summaryText: string;
+  highlights: [string, string, string];
+} {
+  const chaseNote =
+    input.target !== null
+      ? input.totalRuns >= input.target
+        ? `chasing down the target of ${input.target}`
+        : `finishing short of the ${input.target} target`
+      : `setting a target of ${input.totalRuns + 1}`;
+
+  const summaryText = `${input.battingTeam} posted ${input.totalRuns}/${input.wickets} in ${input.oversDisplay} overs (RR ${input.runRate}), ${chaseNote} against ${input.bowlingTeam}.`;
+
+  const h1 = `${input.battingTeam} scored ${input.totalRuns}/${input.wickets} (${input.oversDisplay} ov, RR ${input.runRate}) with ${input.boundariesCount} total boundaries.`;
+  const h2 = input.topBatter
+    ? `Top batter: ${input.topBatter.playerName} with ${input.topBatter.runs} runs off ${input.topBatter.balls} balls (${input.topBatter.fours}x4, ${input.topBatter.sixes}x6).`
+    : `Batting unit combined for ${input.totalRuns} runs across ${input.oversDisplay} overs.`;
+  const h3 = input.topBowler
+    ? `Standout bowler: ${input.topBowler.playerName} took ${input.topBowler.wickets} wicket(s) for ${input.topBowler.runsConceded} runs in ${input.topBowler.oversDisplay} overs.`
+    : `${input.bowlingTeam} bowlers conceded ${input.totalRuns} runs in ${input.oversDisplay} overs.`;
+
+  return {
+    summaryText,
+    highlights: [h1, h2, h3],
+  };
+}
+
+export async function generateInningsSummary(inningsId: string): Promise<{
+  matchId: string;
+  inningsNumber: number;
+  battingTeam: string;
+  bowlingTeam: string;
+  totalRuns: number;
+  wickets: number;
+  oversDisplay: string;
+  summaryText: string;
+  highlights: string[];
+  source: 'GEMINI' | 'FALLBACK';
+} | null> {
+  const inn = await prisma.innings.findUnique({
+    where: { id: inningsId },
+    include: {
+      battingStats: true,
+      bowlingStats: true,
+    },
+  });
+
+  if (!inn) return null;
+
+  const oversDisplay = `${inn.overs}.${inn.ballsInOver}`;
+  const runRate = calculateRunRate(inn.totalRuns, inn.overs, inn.ballsInOver);
+  const boundariesCount = inn.battingStats.reduce((sum, b) => sum + b.fours + b.sixes, 0);
+
+  const sortedBat = [...inn.battingStats].sort((a, b) => b.runs - a.runs || a.balls - b.balls);
+  const topB = sortedBat[0];
+  const topBatter = topB && topB.balls > 0
+    ? {
+        playerName: topB.playerName,
+        runs: topB.runs,
+        balls: topB.balls,
+        fours: topB.fours,
+        sixes: topB.sixes,
+      }
+    : null;
+
+  const sortedBowl = [...inn.bowlingStats].sort(
+    (a, b) => b.wickets - a.wickets || a.runsConceded - b.runsConceded
+  );
+  const topBw = sortedBowl[0];
+  const topBowler = topBw && (topBw.overs > 0 || topBw.ballsInOver > 0)
+    ? {
+        playerName: topBw.playerName,
+        wickets: topBw.wickets,
+        runsConceded: topBw.runsConceded,
+        oversDisplay: `${topBw.overs}.${topBw.ballsInOver}`,
+      }
+    : null;
+
+  const input: InningsSummaryInput = {
+    inningsNumber: inn.inningsNumber,
+    battingTeam: inn.battingTeam,
+    bowlingTeam: inn.bowlingTeam,
+    totalRuns: inn.totalRuns,
+    wickets: inn.wickets,
+    oversDisplay,
+    runRate,
+    target: inn.target,
+    topBatter,
+    topBowler,
+    boundariesCount,
+  };
+
+  const fallback = buildDeterministicInningsSummary(input);
+
+  if (activeProvider.isAvailable()) {
+    const prompt = `Summarize this completed cricket innings using ONLY the verified JSON below. Return strictly JSON: {"summaryText": "1-2 sentence summary", "highlights": ["highlight 1", "highlight 2", "highlight 3"]} with exactly 3 concise highlights.\nVerified Data:\n${JSON.stringify(input)}`;
+    const aiRes = await activeProvider.generateText(
+      prompt,
+      'You are a cricket analyst. Never invent any numbers not in the verified JSON. Return valid JSON only.'
+    );
+    if (aiRes) {
+      try {
+        const match = aiRes.match(/\{[\s\S]*\}/);
+        if (match) {
+          const parsed = JSON.parse(match[0]) as { summaryText?: string; highlights?: string[] };
+          if (
+            typeof parsed.summaryText === 'string' &&
+            Array.isArray(parsed.highlights) &&
+            parsed.highlights.length === 3
+          ) {
+            return {
+              matchId: inn.matchId,
+              inningsNumber: inn.inningsNumber,
+              battingTeam: inn.battingTeam,
+              bowlingTeam: inn.bowlingTeam,
+              totalRuns: inn.totalRuns,
+              wickets: inn.wickets,
+              oversDisplay,
+              summaryText: parsed.summaryText,
+              highlights: parsed.highlights.map((h) => String(h)),
+              source: 'GEMINI',
+            };
+          }
+        }
+      } catch {
+        // Fallback below
+      }
+    }
+  }
+
+  return {
+    matchId: inn.matchId,
+    inningsNumber: inn.inningsNumber,
+    battingTeam: inn.battingTeam,
+    bowlingTeam: inn.bowlingTeam,
+    totalRuns: inn.totalRuns,
+    wickets: inn.wickets,
+    oversDisplay,
+    summaryText: fallback.summaryText,
+    highlights: fallback.highlights,
+    source: 'FALLBACK',
+  };
+}

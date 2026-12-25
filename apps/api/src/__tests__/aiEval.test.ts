@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import {
   AIProvider,
+  buildDeterministicInningsSummary,
   deterministicAnswerFromFacts,
   generateBallCommentary,
   GroundedMatchFacts,
@@ -137,5 +138,27 @@ describe('AI Moderation & Fallback Resilience', () => {
     );
     expect(comm.source).toBe('FALLBACK');
     expect(comm.text).toContain('FOUR');
+  });
+
+  it('builds a grounded AI innings summary with 3 highlights (G2)', () => {
+    const res = buildDeterministicInningsSummary({
+      inningsNumber: 1,
+      battingTeam: 'India',
+      bowlingTeam: 'Australia',
+      totalRuns: 184,
+      wickets: 5,
+      oversDisplay: '20.0',
+      runRate: 9.2,
+      target: null,
+      topBatter: { playerName: 'Virat Kohli', runs: 72, balls: 44, fours: 7, sixes: 3 },
+      topBowler: { playerName: 'Mitchell Starc', wickets: 3, runsConceded: 32, oversDisplay: '4.0' },
+      boundariesCount: 22,
+    });
+
+    expect(res.summaryText).toContain('184/5');
+    expect(res.highlights).toHaveLength(3);
+    expect(res.highlights[0]).toContain('22 total boundaries');
+    expect(res.highlights[1]).toContain('Virat Kohli');
+    expect(res.highlights[2]).toContain('Mitchell Starc');
   });
 });

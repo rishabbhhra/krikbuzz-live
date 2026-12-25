@@ -17,6 +17,7 @@ import {
   BowlingStatDTO,
   ChatMessageDTO,
   CommentaryDTO,
+  InningsSummaryDTO,
   LeaderboardEntryDTO,
   PredictionDTO,
   ScoreSnapshotDTO,
@@ -61,6 +62,7 @@ export default function MatchCentrePage() {
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntryDTO[]>([]);
   const [chatMessages, setChatMessages] = useState<ChatMessageDTO[]>([]);
   const [myPredictions, setMyPredictions] = useState<PredictionDTO[]>([]);
+  const [inningsSummaries, setInningsSummaries] = useState<InningsSummaryDTO[]>([]);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -84,6 +86,7 @@ export default function MatchCentrePage() {
           score: ScoreSnapshotDTO | null;
           battingStats: BattingStatDTO[];
           bowlingStats: BowlingStatDTO[];
+          inningsSummaries?: InningsSummaryDTO[];
         }>(`/api/matches/${matchId}`),
         apiFetch<{ balls: BallWithCommentary[] }>(`/api/matches/${matchId}/balls?since=0`),
         apiFetch<{ leaderboard: LeaderboardEntryDTO[] }>(`/api/matches/${matchId}/leaderboard`),
@@ -94,6 +97,7 @@ export default function MatchCentrePage() {
       setScore(matchRes.score);
       setBattingStats(matchRes.battingStats);
       setBowlingStats(matchRes.bowlingStats);
+      setInningsSummaries(matchRes.inningsSummaries ?? []);
       setBalls(ballsRes.balls);
       setLeaderboard(lbRes.leaderboard);
       setChatMessages(chatRes.messages);
@@ -190,6 +194,14 @@ export default function MatchCentrePage() {
                 .then((res) => setMyPredictions(res.predictions))
                 .catch(() => {});
             }
+            return;
+          }
+
+          if (data.type === 'innings_summary') {
+            setInningsSummaries((prev) => {
+              const filtered = prev.filter((s) => s.inningsNumber !== data.summary.inningsNumber);
+              return [...filtered, data.summary].sort((a, b) => a.inningsNumber - b.inningsNumber);
+            });
           }
         } catch {
           // ignore malformed event
@@ -506,6 +518,47 @@ export default function MatchCentrePage() {
             </div>
             <RunRateChart balls={balls} currentInnings={score?.inningsNumber ?? 1} />
           </div>
+
+          {/* AI Innings Summary & 3 Highlights (G2) */}
+          {inningsSummaries.length > 0 && (
+            <div className="rounded-xl border border-emerald-500/30 bg-[#0d1523] p-5 space-y-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="h-4 w-4 text-emerald-400" />
+                  <h2 className="text-sm font-semibold text-white">AI Innings Summary &amp; Highlights</h2>
+                </div>
+                <span className="text-[11px] text-emerald-400 font-medium">Completed Innings</span>
+              </div>
+              <div className="space-y-4">
+                {inningsSummaries.map((sum) => (
+                  <div
+                    key={sum.id}
+                    className="rounded-lg border border-slate-800 bg-slate-900/60 p-4 space-y-2.5"
+                  >
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold text-white">
+                        Innings {sum.inningsNumber}: {sum.battingTeam} {sum.totalRuns}/{sum.wickets} ({sum.oversDisplay} ov)
+                      </span>
+                      <span className="text-[10px] uppercase tracking-wider text-slate-400">
+                        {sum.source}
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-300 leading-relaxed">{sum.summaryText}</p>
+                    <ul className="space-y-1.5 pt-1">
+                      {sum.highlights.map((h, i) => (
+                        <li key={i} className="flex items-start gap-2 text-xs text-slate-200">
+                          <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-[10px] font-bold text-emerald-300">
+                            {i + 1}
+                          </span>
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Ball-by-Ball AI Commentary */}
           <div className="rounded-xl border border-slate-800 bg-[#0d1523] p-5 space-y-4">

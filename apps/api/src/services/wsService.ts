@@ -5,6 +5,7 @@ import {
   BallWsEvent,
   CommentaryWsEvent,
   ChatWsEvent,
+  InningsSummaryWsEvent,
   LeaderboardWsEvent,
   WsOutboundEvent,
 } from '@krikbuzz/shared';
@@ -235,6 +236,10 @@ class MatchWebSocketHub {
   }
 
   async publishLeaderboard(event: LeaderboardWsEvent): Promise<void> {
+    await pubSubBus.publish('match-events', event);
+  }
+
+  async publishInningsSummary(event: InningsSummaryWsEvent): Promise<void> {
     await pubSubBus.publish('match-events', event);
   }
 

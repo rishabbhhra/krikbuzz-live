@@ -89,6 +89,9 @@ matchesRouter.get('/:id', async (req, res, next) => {
     const match = await prisma.match.findUnique({
       where: { id: req.params.id },
       include: {
+        summaries: {
+          orderBy: { inningsNumber: 'asc' },
+        },
         innings: {
           orderBy: { inningsNumber: 'asc' },
           include: {
@@ -174,6 +177,20 @@ matchesRouter.get('/:id', async (req, res, next) => {
         wickets: b.wickets,
         economy: calculateEconomy(b.runsConceded, b.overs, b.ballsInOver),
         isCurrentBowler: b.isCurrentBowler,
+      })),
+      inningsSummaries: (match.summaries ?? []).map((s) => ({
+        id: s.id,
+        matchId: s.matchId,
+        inningsNumber: s.inningsNumber,
+        battingTeam: s.battingTeam,
+        bowlingTeam: s.bowlingTeam,
+        totalRuns: s.totalRuns,
+        wickets: s.wickets,
+        oversDisplay: s.oversDisplay,
+        summaryText: s.summaryText,
+        highlights: s.highlights,
+        source: s.source,
+        createdAt: s.createdAt.toISOString(),
       })),
     });
   } catch (err) {

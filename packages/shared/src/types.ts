@@ -119,11 +119,33 @@ export interface LeaderboardWsEvent {
   entries: LeaderboardEntryDTO[];
 }
 
+export interface InningsSummaryDTO {
+  id: string;
+  matchId: string;
+  inningsNumber: number;
+  battingTeam: string;
+  bowlingTeam: string;
+  totalRuns: number;
+  wickets: number;
+  oversDisplay: string;
+  summaryText: string;
+  highlights: string[];
+  source: 'GEMINI' | 'FALLBACK';
+  createdAt: string;
+}
+
+export interface InningsSummaryWsEvent {
+  type: 'innings_summary';
+  matchId: string;
+  summary: InningsSummaryDTO;
+}
+
 export type WsOutboundEvent =
   | BallWsEvent
   | CommentaryWsEvent
   | ChatWsEvent
   | LeaderboardWsEvent
+  | InningsSummaryWsEvent
   | { type: 'connected'; matchId: string; replayedCount: number; latestSeq: number }
   | { type: 'pong'; ts: number };
 

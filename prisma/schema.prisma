@@ -74,6 +74,7 @@ model Match {
   predictions    Prediction[]
   chatMessages   ChatMessage[]
   leaderboard    LeaderboardEntry[]
+  summaries      InningsSummary[]
 
   @@index([status])
 }
@@ -241,4 +242,25 @@ model Commentary {
   ball      Ball             @relation(fields: [ballId], references: [id], onDelete: Cascade)
 
   @@index([seq])
+}
+
+model InningsSummary {
+  id            String           @id @default(cuid())
+  matchId       String
+  inningsNumber Int
+  battingTeam   String
+  bowlingTeam   String
+  totalRuns     Int
+  wickets       Int
+  oversDisplay  String
+  summaryText   String
+  highlights    String[]
+  source        CommentarySource @default(FALLBACK)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  match         Match            @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  @@unique([matchId, inningsNumber])
+  @@index([matchId])
 }

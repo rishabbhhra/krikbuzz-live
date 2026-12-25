@@ -12,6 +12,7 @@
     "build": "npm run build --workspace=@krikbuzz/shared && npm run build --workspace=@krikbuzz/api && npm run build --workspace=@krikbuzz/web",
     "test": "npm run test --workspace=@krikbuzz/api && npm run test --workspace=@krikbuzz/web",
     "test:ws": "npx tsx tests/ws-concurrency.test.ts",
+    "test:g1": "npx tsx tests/ws-two-instances.test.ts",
     "test:e2e": "npx tsx tests/e2e-evaluator.test.ts",
     "prisma:generate": "npx prisma generate --schema=prisma/schema.prisma",
     "prisma:migrate": "npx prisma migrate dev --schema=prisma/schema.prisma",

@@ -13,7 +13,7 @@ import { pubSubBus } from '../lib/redis.js';
 import { env } from '../config/env.js';
 import { advanceOverCount, generateRealisticOutcome } from './cricketEngine.js';
 import { wsHub } from './wsService.js';
-import { generateBallCommentary } from './aiService.js';
+import { generateBallCommentary, generateInningsSummary } from './aiService.js';
 import { getLeaderboard, lockPredictionsForOver, scoreOverPredictions } from './predictionService.js';
 
 const TEAM_A_LINEUP = [
@@ -177,7 +177,7 @@ class SimulatorService {
       this.lastTickAt = new Date().toISOString();
       this.totalSimulatedBalls += 1;
 
-      const { event, overCompleted, inningsId, inningsNumber, deliveryOverNumber } = result;
+      const { event, overCompleted, inningsCompleted, inningsId, inningsNumber, deliveryOverNumber } = result;
 
       // 1. Broadcast live ball immediately (never blocked by AI)
       await wsHub.publishBall(event);
@@ -228,6 +228,66 @@ class SimulatorService {
           console.error('[Simulator] Async commentary error:', err);
         });
 
+      // 4. Generate AI innings summary with 3 highlights when innings ends (non-blocking)
+      if (inningsCompleted) {
+        void generateInningsSummary(inningsId)
+          .then(async (summary) => {
+            if (!summary) return;
+            const saved = await prisma.inningsSummary.upsert({
+              where: {
+                matchId_inningsNumber: {
+                  matchId: summary.matchId,
+                  inningsNumber: summary.inningsNumber,
+                },
+              },
+              update: {
+                battingTeam: summary.battingTeam,
+                bowlingTeam: summary.bowlingTeam,
+                totalRuns: summary.totalRuns,
+                wickets: summary.wickets,
+                oversDisplay: summary.oversDisplay,
+                summaryText: summary.summaryText,
+                highlights: summary.highlights,
+                source: summary.source,
+              },
+              create: {
+                matchId: summary.matchId,
+                inningsNumber: summary.inningsNumber,
+                battingTeam: summary.battingTeam,
+                bowlingTeam: summary.bowlingTeam,
+                totalRuns: summary.totalRuns,
+                wickets: summary.wickets,
+                oversDisplay: summary.oversDisplay,
+                summaryText: summary.summaryText,
+                highlights: summary.highlights,
+                source: summary.source,
+              },
+            });
+
+            await wsHub.publishInningsSummary({
+              type: 'innings_summary',
+              matchId,
+              summary: {
+                id: saved.id,
+                matchId: saved.matchId,
+                inningsNumber: saved.inningsNumber,
+                battingTeam: saved.battingTeam,
+                bowlingTeam: saved.bowlingTeam,
+                totalRuns: saved.totalRuns,
+                wickets: saved.wickets,
+                oversDisplay: saved.oversDisplay,
+                summaryText: saved.summaryText,
+                highlights: saved.highlights,
+                source: saved.source,
+                createdAt: saved.createdAt.toISOString(),
+              },
+            });
+          })
+          .catch((err) => {
+            console.error('[Simulator] Async innings summary error:', err);
+          });
+      }
+
       return event;
     } catch (err) {
       console.error('[Simulator] Tick error:', err);
@@ -240,6 +300,7 @@ class SimulatorService {
   private async simulateSingleBall(matchId: string): Promise<{
     event: BallWsEvent;
     overCompleted: boolean;
+    inningsCompleted: boolean;
     inningsId: string;
     inningsNumber: number;
     deliveryOverNumber: number;
@@ -280,7 +341,8 @@ class SimulatorService {
           currentInnings = inn2;
         }
       } else {
-        // Innings 2 completed: reset innings for continuous infinite simulation while preserving nextSeq
+        // Innings 2 completed: reset innings & summaries for continuous infinite simulation while preserving nextSeq
+        await prisma.inningsSummary.deleteMany({ where: { matchId } });
         await prisma.innings.deleteMany({ where: { matchId } });
         await prisma.match.update({
           where: { id: matchId },
@@ -484,6 +546,7 @@ class SimulatorService {
         seq,
         createdBall,
         updatedInnings,
+        inningsCompleted,
         updatedBatters,
         updatedBowlers,
       };
@@ -579,6 +642,7 @@ class SimulatorService {
     return {
       event,
       overCompleted: overAdvance.overCompleted,
+      inningsCompleted: txResult.inningsCompleted,
       inningsId: innId,
       inningsNumber: innNum,
       deliveryOverNumber: overAdvance.deliveryOverNumber,
