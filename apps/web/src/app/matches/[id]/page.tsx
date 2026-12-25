@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
+import Image from 'next/image';
 import { MapPin, RefreshCw, Wifi, WifiOff } from 'lucide-react';
 import {
   BallDTO,
@@ -515,8 +516,18 @@ export default function MatchCentrePage() {
       )}
 
       {/* Stadium Broadcast Match Header */}
-      <section className="rounded-lg border border-[#1D603A]/70 broadcast-pitch-bg p-5 sm:p-6 space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#9BA8A0]/15 pb-4">
+      <section className="relative overflow-hidden rounded-lg border border-[#1D603A]/70 bg-[#0B1711] p-5 sm:p-6 space-y-5">
+        <div className="pointer-events-none absolute inset-0 z-0">
+          <Image
+            src="/images/stadium-pitch-angle.jpg"
+            alt=""
+            fill
+            sizes="(max-width: 1280px) 100vw, 1280px"
+            className="object-cover object-center opacity-30"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#070B09]/92 via-[#0B1711]/78 to-[#070B09]/90" />
+        </div>
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#9BA8A0]/15 pb-4">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
               <span className="font-bold text-emerald-400 uppercase tracking-wider">
