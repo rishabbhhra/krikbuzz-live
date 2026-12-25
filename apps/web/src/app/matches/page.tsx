@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Radio, MapPin, ArrowRight } from 'lucide-react';
 import { MatchSummaryDTO } from '@krikbuzz/shared';
 import { apiFetch } from '@/lib/api';
+import { getCountryFlag } from '@/lib/flags';
 
 type FilterTab = 'ALL' | 'LIVE' | 'UPCOMING' | 'COMPLETED';
 
@@ -71,7 +72,7 @@ export default function MatchesPage() {
               <Link
                 key={m.id}
                 href={`/matches/${m.id}`}
-                className={`group rounded-2xl pitch-turf-bg border p-6 space-y-4 transition-all shadow-xl ${
+                className={`group rounded-lg pitch-turf-bg border p-5 space-y-4 transition-colors ${
                   isLive
                     ? 'border-[#1D603A] hover:border-[#B7F34A]/60'
                     : 'border-[#9BA8A0]/15 hover:border-[#9BA8A0]/40'
@@ -101,8 +102,12 @@ export default function MatchesPage() {
                 </div>
 
                 <div>
-                  <h2 className="font-score text-2xl font-bold text-[#F3F7F3] group-hover:text-[#B7F34A] transition-colors">
-                    {m.teamA} vs {m.teamB}
+                  <h2 className="font-score text-2xl font-bold text-[#F3F7F3] group-hover:text-[#B7F34A] transition-colors flex items-center gap-2 flex-wrap">
+                    <span>{getCountryFlag(m.teamA)}</span>
+                    <span>{m.teamA}</span>
+                    <span className="text-[#9BA8A0] font-normal">vs</span>
+                    <span>{getCountryFlag(m.teamB)}</span>
+                    <span>{m.teamB}</span>
                   </h2>
                   <div className="flex items-center gap-1.5 text-xs text-[#9BA8A0] mt-1">
                     <MapPin className="h-3.5 w-3.5" />

@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { ArrowRight, MapPin, Radio } from 'lucide-react';
 import { BallDTO, CommentaryDTO, MatchSummaryDTO } from '@krikbuzz/shared';
 import { apiFetch, getMatchWsUrl } from '@/lib/api';
+import { getCountryFlag } from '@/lib/flags';
 
 type BallWithCommentary = BallDTO & { commentary?: CommentaryDTO | null };
 
@@ -131,8 +132,12 @@ export default function HomePage() {
                       Simulated Demo
                     </span>
                   </div>
-                  <h2 className="text-base font-bold text-[#F3F7F3] mt-1">
-                    {featured?.title || 'India vs Australia — T20 Showdown'}
+                  <h2 className="text-base font-bold text-[#F3F7F3] mt-1 flex items-center gap-2 flex-wrap">
+                    <span>{getCountryFlag(featured?.teamA || 'India')}</span>
+                    <span>{featured?.teamA || 'India'}</span>
+                    <span className="text-[#9BA8A0] font-normal">vs</span>
+                    <span>{getCountryFlag(featured?.teamB || 'Australia')}</span>
+                    <span>{featured?.teamB || 'Australia'}</span>
                   </h2>
                   <div className="flex items-center gap-1.5 text-xs text-[#9BA8A0] mt-0.5">
                     <MapPin className="h-3.5 w-3.5" />
@@ -154,8 +159,9 @@ export default function HomePage() {
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-4">
                     <div>
-                      <div className="text-xs font-semibold uppercase tracking-wider text-[#9BA8A0]">
-                        Innings {featured.score.inningsNumber} •{' '}
+                      <div className="text-xs font-semibold uppercase tracking-wider text-[#9BA8A0] flex items-center gap-1.5">
+                        <span>Innings {featured.score.inningsNumber} •</span>
+                        <span>{getCountryFlag(featured.score.battingTeam)}</span>
                         <span className="text-[#F3F7F3]">{featured.score.battingTeam}</span>
                       </div>
                       <div className="flex items-baseline gap-2.5 mt-0.5">
@@ -252,8 +258,12 @@ export default function HomePage() {
                   <span className="h-1.5 w-1.5 rounded-full bg-[#FF4545] animate-pulse" />
                   Live Now • Simulated Demo
                 </div>
-                <Link href="/matches/demo" className="block font-bold text-[#F3F7F3] hover:text-[#B7F34A]">
-                  {featured?.title || 'India vs Australia — T20 Showdown'}
+                <Link href="/matches/demo" className="flex items-center gap-2 font-bold text-[#F3F7F3] hover:text-[#B7F34A]">
+                  <span>{getCountryFlag(featured?.teamA || 'India')}</span>
+                  <span>{featured?.teamA || 'India'}</span>
+                  <span className="text-[#9BA8A0] font-normal">vs</span>
+                  <span>{getCountryFlag(featured?.teamB || 'Australia')}</span>
+                  <span>{featured?.teamB || 'Australia'}</span>
                 </Link>
                 <div className="text-xs text-[#9BA8A0]">
                   {featured?.venue || 'Wankhede Stadium, Mumbai'}
