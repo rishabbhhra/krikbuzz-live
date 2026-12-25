@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Inter, JetBrains_Mono, Rajdhani } from 'next/font/google';
 import './globals.css';
 import { AuthProvider } from '@/context/AuthContext';
 import { ToastProvider } from '@/context/ToastContext';
@@ -8,17 +8,22 @@ import { Footer } from '@/components/Footer';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
+const rajdhani = Rajdhani({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-rajdhani',
+});
 
 export const metadata: Metadata = {
-  title: 'Krikbuzz Live — Real-Time Cricket Match Centre with AI',
+  title: 'Krikbuzz Live — Stadium at Night Match Centre',
   description:
-    'Next-generation live cricket stadium experience with sub-second WebSocket delivery, over predictions, AI commentary, and grounded match analytics.',
+    'Experience cricket beyond the scoreboard. Real-time ball-by-ball broadcast, over predictions, AI commentary, and grounded match analytics.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`dark ${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-screen flex flex-col bg-[#06090f] text-slate-100 font-sans antialiased">
+    <html lang="en" className={`dark ${inter.variable} ${jetbrainsMono.variable} ${rajdhani.variable}`}>
+      <body className="min-h-screen flex flex-col bg-[#070B09] text-[#F3F7F3] font-sans antialiased">
         <AuthProvider>
           <ToastProvider>
             <Navbar />

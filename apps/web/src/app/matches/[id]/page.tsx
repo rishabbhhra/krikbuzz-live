@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
+import Image from 'next/image';
 import {
   Activity,
   BarChart3,
@@ -34,6 +35,7 @@ import { FanChatPanel } from '@/components/match/FanChatPanel';
 import { AskMatchPanel } from '@/components/match/AskMatchPanel';
 import { RunRateChart } from '@/components/match/RunRateChart';
 import { MatchStatisticsPanel } from '@/components/match/MatchStatisticsPanel';
+import { MiniCricketPitch } from '@/components/match/MiniCricketPitch';
 
 type BallWithCommentary = BallDTO & { commentary?: CommentaryDTO | null };
 
@@ -521,8 +523,19 @@ export default function MatchCentrePage() {
       )}
 
       {/* Stadium Broadcast Match Header */}
-      <section className="relative overflow-hidden rounded-2xl border border-white/10 pitch-turf-bg p-5 sm:p-7 shadow-2xl space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+      <section className="relative overflow-hidden rounded-2xl border border-[#1D603A]/70 bg-[#0B1711] p-5 sm:p-7 shadow-2xl space-y-5">
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <Image
+            src="/images/stadium-night.jpg"
+            alt=""
+            fill
+            sizes="(max-width: 1280px) 100vw, 1280px"
+            className="object-cover object-center opacity-25"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#070B09]/90 via-[#0B1711]/80 to-[#070B09]/90" />
+          <div className="absolute inset-0 stadium-floodlights" />
+        </div>
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#9BA8A0]/15 pb-4">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
               <span className="font-bold text-emerald-400 uppercase tracking-wider">
@@ -566,7 +579,7 @@ export default function MatchCentrePage() {
             <span
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold border ${
                 wsStatus === 'connected'
-                  ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+                  ? 'bg-[#FF4545]/15 border-[#FF4545]/50 text-[#FF4545]'
                   : wsStatus === 'reconnecting'
                   ? 'bg-amber-500/15 border-amber-500/40 text-amber-300'
                   : 'bg-rose-500/15 border-rose-500/40 text-rose-300'
@@ -579,14 +592,14 @@ export default function MatchCentrePage() {
         </div>
 
         {score && (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
             <div className="md:col-span-7 space-y-1.5">
-              <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#9BA8A0]">
                 Innings {score.inningsNumber} •{' '}
-                <span className={isIndiaBatting ? 'text-sky-400' : 'text-amber-400'}>{score.battingTeam}</span> batting vs {score.bowlingTeam}
+                <span className="text-[#B7F34A]">{score.battingTeam}</span> batting vs {score.bowlingTeam}
               </div>
               <div className="flex items-baseline gap-3.5 flex-wrap">
-                <span className="font-mono text-4xl sm:text-6xl font-extrabold tabular-nums text-white tracking-tight">
+                <span className="font-score text-5xl sm:text-6xl font-bold tabular-nums text-[#F3F7F3] tracking-tight">
                   {score.totalRuns}/{score.wickets}
                 </span>
                 <span className="font-mono text-lg sm:text-xl font-medium tabular-nums text-slate-400">
@@ -646,7 +659,7 @@ export default function MatchCentrePage() {
 
         {/* Recent Overs Timeline */}
         {recentOvers.length > 0 && (
-          <div className="pt-3 border-t border-white/10 space-y-2">
+          <div className="relative z-10 pt-3 border-t border-[#9BA8A0]/15 space-y-2">
             <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               Recent Overs Timeline
             </div>
@@ -754,7 +767,7 @@ export default function MatchCentrePage() {
       <div
         role="tablist"
         aria-label="Match centre sections"
-        className="flex items-center gap-1.5 overflow-x-auto rounded-xl border border-white/10 bg-[#0b121c] p-1.5"
+        className="flex items-center gap-1.5 overflow-x-auto rounded-xl stadium-surface p-1.5"
       >
         {TABS.map((t) => {
           const Icon = t.icon;
@@ -766,10 +779,10 @@ export default function MatchCentrePage() {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveTab(t.id)}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition-colors ${
                 isActive
-                  ? 'bg-emerald-600 text-white shadow'
-                  : 'text-slate-400 hover:bg-white/5 hover:text-white'
+                  ? 'bg-[#B7F34A] text-[#070B09] shadow'
+                  : 'text-[#9BA8A0] hover:bg-[#102D20] hover:text-[#F3F7F3]'
               }`}
             >
               <Icon className="h-3.5 w-3.5" />
@@ -785,6 +798,11 @@ export default function MatchCentrePage() {
         <div className="lg:col-span-8 space-y-6">
           {activeTab === 'overview' && (
             <>
+              <MiniCricketPitch
+                striker={activeBatters.find((b) => b.isOnStrike) ?? activeBatters[0] ?? null}
+                nonStriker={activeBatters.find((b) => !b.isOnStrike) ?? activeBatters[1] ?? null}
+                bowler={currentBowler}
+              />
               {renderScorecards()}
               <div className="rounded-xl border border-white/10 bg-[#0b121c] p-5 space-y-3">
                 <div className="flex items-center gap-2">
@@ -802,12 +820,19 @@ export default function MatchCentrePage() {
           {activeTab === 'scorecard' && renderScorecards()}
 
           {activeTab === 'statistics' && (
-            <MatchStatisticsPanel
-              balls={balls}
-              score={score}
-              battingStats={battingStats}
-              bowlingStats={bowlingStats}
-            />
+            <div className="space-y-6">
+              <MiniCricketPitch
+                striker={activeBatters.find((b) => b.isOnStrike) ?? activeBatters[0] ?? null}
+                nonStriker={activeBatters.find((b) => !b.isOnStrike) ?? activeBatters[1] ?? null}
+                bowler={currentBowler}
+              />
+              <MatchStatisticsPanel
+                balls={balls}
+                score={score}
+                battingStats={battingStats}
+                bowlingStats={bowlingStats}
+              />
+            </div>
           )}
 
           {activeTab === 'ai' && (

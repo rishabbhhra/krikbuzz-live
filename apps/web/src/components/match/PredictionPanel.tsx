@@ -72,17 +72,17 @@ export function PredictionPanel({
   };
 
   return (
-    <div className="rounded-xl border border-slate-800 bg-[#0d1523] p-5 space-y-4">
+    <div className="rounded-xl stadium-surface p-5 space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Target className="h-4 w-4 text-emerald-400" />
-          <h3 className="text-sm font-semibold text-white">Over Prediction Engine</h3>
+          <Target className="h-4 w-4 text-[#B7F34A]" />
+          <h3 className="text-sm font-bold text-[#F3F7F3]">Over Prediction Engine</h3>
         </div>
         <span
           className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-medium ${
             isCurrentOverLocked
-              ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
-              : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+              ? 'bg-[#FF4545]/15 text-[#FF4545] border border-[#FF4545]/35'
+              : 'bg-[#102D20] text-[#B7F34A] border border-[#1D603A]'
           }`}
         >
           {isCurrentOverLocked ? (
@@ -130,7 +130,7 @@ export function PredictionPanel({
           </p>
           <Link
             href="/login"
-            className="inline-block rounded-md bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500"
+            className="inline-block rounded-md bg-[#B7F34A] px-3.5 py-1.5 text-xs font-bold text-[#070B09] hover:bg-[#c8f76e]"
           >
             Login to Predict
           </Link>

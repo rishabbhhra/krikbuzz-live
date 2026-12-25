@@ -5,15 +5,17 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 sm:px-6 py-10 space-y-8">
       <div className="space-y-2">
-        <h1 className="text-3xl font-bold text-white">About Krikbuzz Live</h1>
-        <p className="text-sm text-slate-400 leading-relaxed">
+        <h1 className="font-score text-3xl sm:text-4xl font-bold uppercase tracking-wide text-[#F3F7F3]">
+          About Krikbuzz Live
+        </h1>
+        <p className="text-sm text-[#9BA8A0] leading-relaxed">
           Krikbuzz Live is a production-oriented real-time cricket match centre engineered for
           deterministic scoring, resilient WebSocket delivery, and database-grounded AI.
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="rounded-2xl border border-white/10 bg-[#0b121c] p-6 space-y-2">
+        <div className="rounded-2xl stadium-surface p-6 space-y-2">
           <Radio className="h-5 w-5 text-emerald-400" />
           <h2 className="text-base font-semibold text-white">WebSocket Replay &amp; Deduplication</h2>
           <p className="text-xs text-slate-400 leading-relaxed">
@@ -23,7 +25,7 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#0b121c] p-6 space-y-2">
+        <div className="rounded-2xl stadium-surface p-6 space-y-2">
           <Database className="h-5 w-5 text-emerald-400" />
           <h2 className="text-base font-semibold text-white">Normalized PostgreSQL &amp; Prisma</h2>
           <p className="text-xs text-slate-400 leading-relaxed">
@@ -32,7 +34,7 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#0b121c] p-6 space-y-2">
+        <div className="rounded-2xl stadium-surface p-6 space-y-2">
           <Cpu className="h-5 w-5 text-emerald-400" />
           <h2 className="text-base font-semibold text-white">Non-Blocking AI &amp; Guardrails</h2>
           <p className="text-xs text-slate-400 leading-relaxed">
@@ -42,7 +44,7 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#0b121c] p-6 space-y-2">
+        <div className="rounded-2xl stadium-surface p-6 space-y-2">
           <ShieldCheck className="h-5 w-5 text-emerald-400" />
           <h2 className="text-base font-semibold text-white">Security &amp; Moderation</h2>
           <p className="text-xs text-slate-400 leading-relaxed">

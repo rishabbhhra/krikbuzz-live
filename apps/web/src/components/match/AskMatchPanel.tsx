@@ -48,14 +48,14 @@ export function AskMatchPanel({ matchId }: AskMatchPanelProps) {
   };
 
   return (
-    <div className="rounded-xl border border-slate-800 bg-[#0d1523] p-5 space-y-4">
+    <div className="rounded-xl stadium-surface p-5 space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Bot className="h-4 w-4 text-emerald-400" />
-          <h3 className="text-sm font-semibold text-white">Ask the Match</h3>
+          <Bot className="h-4 w-4 text-[#B7F34A]" />
+          <h3 className="text-sm font-bold text-[#F3F7F3]">Ask the Match</h3>
         </div>
-        <span className="inline-flex items-center gap-1 text-[11px] text-slate-400">
-          <Sparkles className="h-3 w-3 text-emerald-400" />
+        <span className="inline-flex items-center gap-1 text-[11px] text-[#B7F34A]">
+          <Sparkles className="h-3 w-3 text-[#B7F34A]" />
           DB-Grounded AI
         </span>
       </div>
@@ -87,7 +87,7 @@ export function AskMatchPanel({ matchId }: AskMatchPanelProps) {
           type="submit"
           disabled={asking || question.trim().length < 3}
           aria-label="Submit question"
-          className="rounded-md bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-500 disabled:opacity-50 transition-colors"
+          className="rounded-md bg-[#B7F34A] px-3 py-2 text-xs font-bold text-[#070B09] hover:bg-[#c8f76e] disabled:opacity-50 transition-colors"
         >
           {asking ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
         </button>

@@ -120,7 +120,7 @@ export default function AdminPage() {
       {stats && (
         <>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="rounded-xl border border-white/10 bg-[#0b121c] p-4 space-y-1">
+            <div className="rounded-xl stadium-surface p-4 space-y-1">
               <div className="flex items-center gap-1.5 text-xs text-slate-400">
                 <Users className="h-3.5 w-3.5 text-emerald-400" />
                 Connected Clients
@@ -128,7 +128,7 @@ export default function AdminPage() {
               <div className="text-2xl font-bold tabular-nums text-white">{stats.totalConnectedClients}</div>
             </div>
 
-            <div className="rounded-xl border border-white/10 bg-[#0b121c] p-4 space-y-1">
+            <div className="rounded-xl stadium-surface p-4 space-y-1">
               <div className="flex items-center gap-1.5 text-xs text-slate-400">
                 <Activity className="h-3.5 w-3.5 text-emerald-400" />
                 Persisted Balls
@@ -136,7 +136,7 @@ export default function AdminPage() {
               <div className="text-2xl font-bold tabular-nums text-white">{stats.counts.balls}</div>
             </div>
 
-            <div className="rounded-xl border border-white/10 bg-[#0b121c] p-4 space-y-1">
+            <div className="rounded-xl stadium-surface p-4 space-y-1">
               <div className="flex items-center gap-1.5 text-xs text-slate-400">
                 <Database className="h-3.5 w-3.5 text-emerald-400" />
                 Predictions
@@ -144,7 +144,7 @@ export default function AdminPage() {
               <div className="text-2xl font-bold tabular-nums text-white">{stats.counts.predictions}</div>
             </div>
 
-            <div className="rounded-xl border border-white/10 bg-[#0b121c] p-4 space-y-1">
+            <div className="rounded-xl stadium-surface p-4 space-y-1">
               <div className="text-xs text-slate-400">Redis Pub/Sub</div>
               <div className={`text-lg font-bold ${stats.redisConnected ? 'text-emerald-400' : 'text-amber-400'}`}>
                 {stats.redisConnected ? 'Connected' : 'In-Memory Fallback'}
@@ -152,7 +152,7 @@ export default function AdminPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-[#0b121c] p-6 space-y-4">
+          <div className="rounded-2xl stadium-surface p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h2 className="text-base font-semibold text-white">Ball Simulator (Match: demo)</h2>

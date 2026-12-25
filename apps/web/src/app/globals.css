@@ -1,43 +1,55 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #06090f;
-  --bg-stadium: #081210;
-  --bg-surface: #0b121c;
-  --bg-elevated: #101927;
-  --accent-pitch: #14532d;
-  --accent-live: #22c55e;
-  --accent-lime: #84cc16;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --border-subtle: rgba(255, 255, 255, 0.08);
+  --bg-midnight: #070B09;
+  --bg-stadium: #0B1711;
+  --bg-forest: #102D20;
+  --accent-pitch: #1D603A;
+  --accent-lime: #B7F34A;
+  --text-floodlight: #F3F7F3;
+  --text-silver: #9BA8A0;
+  --accent-live-red: #FF4545;
 }
 
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  background-color: var(--bg-midnight);
+  color: var(--text-floodlight);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Night-match stadium floodlight + subtle mowed-turf texture */
-.stadium-hero-bg {
-  background-color: #06090f;
+.font-score {
+  font-family: var(--font-rajdhani), var(--font-inter), sans-serif;
+}
+
+/* Stadium floodlight beams + atmospheric night vignette */
+.stadium-floodlights {
   background-image:
-    radial-gradient(ellipse 70% 50% at 50% -15%, rgba(34, 197, 94, 0.16), transparent 70%),
-    radial-gradient(ellipse 40% 30% at 15% 0%, rgba(132, 204, 22, 0.07), transparent 60%),
-    radial-gradient(ellipse 40% 30% at 85% 0%, rgba(14, 165, 233, 0.07), transparent 60%);
+    radial-gradient(circle at 12% 0%, rgba(243, 247, 243, 0.13) 0%, transparent 38%),
+    radial-gradient(circle at 88% 0%, rgba(243, 247, 243, 0.13) 0%, transparent 38%),
+    radial-gradient(ellipse 65% 45% at 50% 10%, rgba(29, 96, 58, 0.22), transparent 70%);
+}
+
+.stadium-card {
+  background-color: rgba(11, 23, 17, 0.86);
+  border: 1px solid rgba(155, 168, 160, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+.stadium-surface {
+  background-color: #0B1711;
+  border: 1px solid rgba(155, 168, 160, 0.14);
 }
 
 .pitch-turf-bg {
-  background-color: #091119;
+  background-color: #0B1711;
   background-image:
-    radial-gradient(ellipse 75% 55% at 50% -10%, rgba(34, 197, 94, 0.13), transparent 70%),
+    radial-gradient(ellipse 75% 55% at 50% -10%, rgba(29, 96, 58, 0.28), transparent 70%),
     repeating-linear-gradient(
       90deg,
-      rgba(20, 83, 45, 0.07) 0px,
-      rgba(20, 83, 45, 0.07) 40px,
-      rgba(8, 15, 24, 0.12) 40px,
-      rgba(8, 15, 24, 0.12) 80px
+      rgba(16, 45, 32, 0.35) 0px,
+      rgba(16, 45, 32, 0.35) 42px,
+      rgba(11, 23, 17, 0.45) 42px,
+      rgba(11, 23, 17, 0.45) 84px
     );
 }
 
@@ -64,18 +76,25 @@ body {
   animation: flashPop 2.4s ease-out forwards;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse,
+  .animate-flash-event {
+    animation: none !important;
+  }
+}
+
 /* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #060a12;
+  background: #070B09;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #102D20;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #1D603A;
 }

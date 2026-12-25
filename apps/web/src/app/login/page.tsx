@@ -43,7 +43,7 @@ export default function LoginPage() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-16">
-      <div className="rounded-2xl border border-white/10 bg-[#0b121c] p-6 sm:p-8 shadow-2xl space-y-6">
+      <div className="rounded-2xl stadium-surface p-6 sm:p-8 shadow-2xl space-y-6">
         <div className="space-y-1">
           <h1 className="text-2xl font-bold text-white">Sign in to Krikbuzz Live</h1>
           <p className="text-sm text-slate-400">
@@ -103,7 +103,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full flex items-center justify-center gap-2 rounded-md bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500 disabled:opacity-60 transition-colors"
+            className="w-full flex items-center justify-center gap-2 rounded-lg bg-[#B7F34A] px-4 py-2.5 text-sm font-bold text-[#070B09] hover:bg-[#c8f76e] disabled:opacity-60 transition-colors"
           >
             {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <LogIn className="h-4 w-4" />}
             {submitting ? 'Signing in...' : 'Sign In'}

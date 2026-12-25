@@ -16,14 +16,14 @@ export function LeaderboardPanel({ entries, loading }: LeaderboardPanelProps) {
   const currentUserEntry = user ? entries.find((e) => e.userId === user.id) : null;
 
   return (
-    <div className="rounded-xl border border-slate-800 bg-[#0d1523] p-5 space-y-4">
+    <div className="rounded-xl stadium-surface p-5 space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Trophy className="h-4 w-4 text-amber-400" />
-          <h3 className="text-sm font-semibold text-white">Live Prediction Leaderboard</h3>
+          <Trophy className="h-4 w-4 text-[#B7F34A]" />
+          <h3 className="text-sm font-bold text-[#F3F7F3]">Live Prediction Leaderboard</h3>
         </div>
         {currentUserEntry && (
-          <span className="rounded bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[11px] font-medium text-emerald-300">
+          <span className="rounded bg-[#102D20] border border-[#1D603A] px-2 py-0.5 text-[11px] font-medium text-[#B7F34A]">
             Your Rank: #{currentUserEntry.rank} ({currentUserEntry.totalPoints} pts)
           </span>
         )}

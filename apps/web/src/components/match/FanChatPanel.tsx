@@ -52,19 +52,19 @@ export function FanChatPanel({ matchId, messages, wsStatus = 'connected', onMess
   };
 
   return (
-    <div className="rounded-xl border border-slate-800 bg-[#0d1523] flex flex-col h-[380px]">
-      <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
+    <div className="rounded-xl stadium-surface flex flex-col h-[380px]">
+      <div className="flex items-center justify-between border-b border-[#9BA8A0]/15 px-4 py-3">
         <div className="flex items-center gap-2">
-          <MessageSquare className="h-4 w-4 text-emerald-400" />
-          <h3 className="text-sm font-semibold text-white">Live Fan Chat</h3>
+          <MessageSquare className="h-4 w-4 text-[#B7F34A]" />
+          <h3 className="text-sm font-bold text-[#F3F7F3]">Live Fan Chat</h3>
           <span
             className={`h-2 w-2 rounded-full ${
-              wsStatus === 'connected' ? 'bg-emerald-400' : 'bg-amber-400 animate-pulse'
+              wsStatus === 'connected' ? 'bg-[#B7F34A]' : 'bg-[#FF4545] animate-pulse'
             }`}
             title={`WebSocket: ${wsStatus}`}
           />
         </div>
-        <span className="text-[11px] text-slate-400">AI Moderated • 5 msg/10s</span>
+        <span className="text-[11px] text-[#9BA8A0]">AI Moderated • 5 msg/10s</span>
       </div>
 
       <div className="flex-1 overflow-y-auto px-4 py-3 space-y-2.5">
@@ -116,7 +116,7 @@ export function FanChatPanel({ matchId, messages, wsStatus = 'connected', onMess
               type="submit"
               disabled={sending || !text.trim()}
               aria-label="Send chat message"
-              className="rounded-md bg-emerald-600 p-2 text-white hover:bg-emerald-500 disabled:opacity-50 transition-colors"
+              className="rounded-md bg-[#B7F34A] p-2 text-[#070B09] hover:bg-[#c8f76e] disabled:opacity-50 transition-colors"
             >
               {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
             </button>
