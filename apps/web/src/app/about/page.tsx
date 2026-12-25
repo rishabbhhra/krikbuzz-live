@@ -10,8 +10,8 @@ export default function AboutPage() {
         <div className="text-xs font-bold uppercase tracking-widest text-[#B7F34A]">
           About Krikbuzz Live
         </div>
-        <h1 className="font-score text-4xl sm:text-5xl font-bold uppercase tracking-tight text-[#F3F7F3]">
-          A Real-Time Cricket Match Centre Built for Depth and Reliability
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#F3F7F3]">
+          Built for Live Cricket
         </h1>
         <p className="text-base text-[#9BA8A0] leading-relaxed max-w-3xl">
           Krikbuzz Live is an interactive cricket broadcast and analytics platform where fans follow
@@ -23,7 +23,7 @@ export default function AboutPage() {
       {/* Our Vision */}
       <section className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
         <div className="md:col-span-4">
-          <h2 className="font-score text-2xl font-bold uppercase tracking-wide text-[#F3F7F3]">
+          <h2 className="text-xl font-bold tracking-tight text-[#F3F7F3]">
             Our Vision
           </h2>
         </div>
@@ -44,7 +44,7 @@ export default function AboutPage() {
       {/* What You Can Do */}
       <section className="space-y-5">
         <div className="border-b border-[#9BA8A0]/15 pb-3">
-          <h2 className="font-score text-2xl font-bold uppercase tracking-wide text-[#F3F7F3]">
+          <h2 className="text-xl font-bold tracking-tight text-[#F3F7F3]">
             What You Can Do
           </h2>
         </div>
@@ -104,7 +104,7 @@ export default function AboutPage() {
       {/* Technology Behind the Platform */}
       <section className="space-y-5">
         <div className="border-b border-[#9BA8A0]/15 pb-3">
-          <h2 className="font-score text-2xl font-bold uppercase tracking-wide text-[#F3F7F3]">
+          <h2 className="text-xl font-bold tracking-tight text-[#F3F7F3]">
             Technology Behind the Platform
           </h2>
         </div>
@@ -159,7 +159,7 @@ export default function AboutPage() {
       {/* Built for Cricket Fans */}
       <section className="rounded-lg stadium-surface border-[#1D603A] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
-          <h2 className="font-score text-2xl font-bold uppercase tracking-wide text-[#F3F7F3]">
+          <h2 className="text-xl font-bold tracking-tight text-[#F3F7F3]">
             Built for Cricket Fans
           </h2>
           <p className="text-sm text-[#9BA8A0] leading-relaxed">
