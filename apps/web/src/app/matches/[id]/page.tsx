@@ -479,32 +479,8 @@ export default function MatchCentrePage() {
   );
 
   return (
-    <div className="relative min-h-[calc(100vh-4rem)] broadcast-pitch-bg overflow-hidden">
-      {/* Subtle Cricket Field, Crease & Broadcast Graphic Backdrop */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1440 900"
-        preserveAspectRatio="xMidYMin slice"
-        className="pointer-events-none fixed inset-0 z-0 h-full w-full opacity-[0.14]"
-      >
-        {/* Outer Boundary & 30-Yard Inner Circle */}
-        <circle cx="720" cy="420" r="520" fill="none" stroke="#B7F34A" strokeWidth="1" strokeDasharray="6 10" />
-        <ellipse cx="720" cy="420" rx="280" ry="240" fill="none" stroke="#9BA8A0" strokeWidth="1" strokeDasharray="4 6" />
-        {/* 22-Yard Pitch Rectangle */}
-        <rect x="676" y="290" width="88" height="260" fill="#1D603A" fillOpacity="0.25" stroke="#9BA8A0" strokeWidth="1" />
-        {/* Popping & Bowling Creases */}
-        <line x1="654" y1="322" x2="786" y2="322" stroke="#F3F7F3" strokeWidth="1.2" />
-        <line x1="666" y1="306" x2="774" y2="306" stroke="#9BA8A0" strokeWidth="0.9" />
-        <line x1="654" y1="518" x2="786" y2="518" stroke="#F3F7F3" strokeWidth="1.2" />
-        <line x1="666" y1="534" x2="774" y2="534" stroke="#9BA8A0" strokeWidth="0.9" />
-        {/* Broadcast Axis & Corner Framing Marks */}
-        <line x1="0" y1="420" x2="180" y2="420" stroke="#9BA8A0" strokeWidth="0.75" />
-        <line x1="1260" y1="420" x2="1440" y2="420" stroke="#9BA8A0" strokeWidth="0.75" />
-        <path d="M 48 80 L 48 48 L 80 48" fill="none" stroke="#B7F34A" strokeWidth="1.2" />
-        <path d="M 1392 80 L 1392 48 L 1360 48" fill="none" stroke="#B7F34A" strokeWidth="1.2" />
-      </svg>
-
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 py-6 pb-20 space-y-6">
+    <div className="min-h-[calc(100vh-4rem)] broadcast-pitch-bg">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 py-6 pb-20 space-y-6">
       {/* Bottom Sticky Lower-Third Broadcast Ticker */}
       {showStickyTicker && score && (
         <div className={`fixed bottom-0 inset-x-0 z-30 border-t border-[#9BA8A0]/20 border-l-4 ${teamAccentBorder} bg-[#070B09]/95`}>
@@ -539,20 +515,8 @@ export default function MatchCentrePage() {
       )}
 
       {/* Stadium Broadcast Match Header */}
-      <section className="relative overflow-hidden rounded-lg border border-[#1D603A]/80 bg-[#0B1711]/90 p-5 sm:p-6 space-y-5">
-        {/* Faint Broadcast Crease & Field-Ring Graphic inside Header */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 600 220"
-          className="pointer-events-none absolute right-0 top-0 h-full w-auto opacity-[0.14]"
-        >
-          <circle cx="430" cy="110" r="145" fill="none" stroke="#9BA8A0" strokeWidth="1" strokeDasharray="5 7" />
-          <ellipse cx="430" cy="110" rx="85" ry="70" fill="none" stroke="#B7F34A" strokeWidth="1" strokeDasharray="3 5" />
-          <rect x="406" y="65" width="48" height="90" fill="#1D603A" fillOpacity="0.35" stroke="#F3F7F3" strokeWidth="0.9" />
-          <line x1="396" y1="78" x2="464" y2="78" stroke="#F3F7F3" strokeWidth="1.2" />
-          <line x1="396" y1="142" x2="464" y2="142" stroke="#F3F7F3" strokeWidth="1.2" />
-        </svg>
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#9BA8A0]/15 pb-4">
+      <section className="rounded-lg border border-[#1D603A]/70 broadcast-pitch-bg p-5 sm:p-6 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#9BA8A0]/15 pb-4">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
               <span className="font-bold text-emerald-400 uppercase tracking-wider">
