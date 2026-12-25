@@ -26,6 +26,47 @@ export const askMatchSchema = z.object({
   question: z.string().trim().min(3, 'Question is too short').max(300, 'Question is too long'),
 });
 
+export const updateProfileSchema = z.object({
+  name: z.string().trim().min(2, 'Name must be at least 2 characters').max(60),
+  username: z
+    .string()
+    .trim()
+    .regex(/^[a-zA-Z0-9_]{3,24}$/, 'Username must be 3–24 characters using letters, numbers, or underscores')
+    .nullable()
+    .optional()
+    .or(z.literal('')),
+  avatarUrl: z
+    .string()
+    .trim()
+    .max(300, 'Avatar URL is too long')
+    .refine(
+      (val) => !val || val.startsWith('https://') || val.startsWith('http://') || val.startsWith('/'),
+      'Avatar URL must start with https://, http://, or /'
+    )
+    .nullable()
+    .optional()
+    .or(z.literal('')),
+});
+
+export const updatePreferencesSchema = z.object({
+  notifyOverLocks: z.boolean(),
+  notifyInningsSummary: z.boolean(),
+  notifyRankChanges: z.boolean(),
+});
+
+export const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1, 'Current password is required'),
+  newPassword: z.string().min(6, 'New password must be at least 6 characters').max(100),
+});
+
+export const supportTicketSchema = z.object({
+  name: z.string().trim().min(2, 'Name must be at least 2 characters').max(60),
+  email: z.string().trim().email('Valid email is required'),
+  category: z.enum(['technical', 'predictions', 'account', 'feedback']),
+  subject: z.string().trim().min(4, 'Subject must be at least 4 characters').max(120),
+  message: z.string().trim().min(10, 'Message must be at least 10 characters').max(2000),
+});
+
 export const BUCKETS: PredictionBucket[] = ['0-5', '6-10', '11+'];
 
 export function getBucketForRuns(runs: number): PredictionBucket {

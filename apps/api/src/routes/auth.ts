@@ -1,11 +1,37 @@
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
-import { loginSchema, signupSchema } from '@krikbuzz/shared';
+import { AuthUser, loginSchema, signupSchema } from '@krikbuzz/shared';
 import { prisma } from '../lib/prisma.js';
 import { AuthenticatedRequest, requireAuth, signToken } from '../middleware/auth.js';
 import { AppError } from '../middleware/error.js';
 
 export const authRouter = Router();
+
+export function toUserDto(user: {
+  id: string;
+  email: string;
+  name: string;
+  username: string | null;
+  avatarUrl: string | null;
+  notifyOverLocks: boolean;
+  notifyInningsSummary: boolean;
+  notifyRankChanges: boolean;
+  role: 'FAN' | 'ADMIN';
+  createdAt: Date;
+}): AuthUser {
+  return {
+    id: user.id,
+    email: user.email,
+    name: user.name,
+    username: user.username,
+    avatarUrl: user.avatarUrl,
+    notifyOverLocks: user.notifyOverLocks,
+    notifyInningsSummary: user.notifyInningsSummary,
+    notifyRankChanges: user.notifyRankChanges,
+    role: user.role,
+    createdAt: user.createdAt.toISOString(),
+  };
+}
 
 authRouter.post('/signup', async (req, res, next) => {
   try {
@@ -27,14 +53,7 @@ authRouter.post('/signup', async (req, res, next) => {
       },
     });
 
-    const userDto = {
-      id: user.id,
-      email: user.email,
-      name: user.name,
-      role: user.role,
-      createdAt: user.createdAt.toISOString(),
-    };
-
+    const userDto = toUserDto(user);
     const token = signToken(userDto);
     res.status(201).json({ token, user: userDto });
   } catch (err) {
@@ -57,14 +76,7 @@ authRouter.post('/login', async (req, res, next) => {
       throw new AppError(401, 'Invalid email or password', 'INVALID_CREDENTIALS');
     }
 
-    const userDto = {
-      id: user.id,
-      email: user.email,
-      name: user.name,
-      role: user.role,
-      createdAt: user.createdAt.toISOString(),
-    };
-
+    const userDto = toUserDto(user);
     const token = signToken(userDto);
     res.json({ token, user: userDto });
   } catch (err) {
@@ -72,6 +84,14 @@ authRouter.post('/login', async (req, res, next) => {
   }
 });
 
-authRouter.get('/me', requireAuth, async (req: AuthenticatedRequest, res) => {
-  res.json({ user: req.user });
+authRouter.get('/me', requireAuth, async (req: AuthenticatedRequest, res, next) => {
+  try {
+    const user = await prisma.user.findUnique({ where: { id: req.user!.id } });
+    if (!user) {
+      throw new AppError(404, 'User not found', 'USER_NOT_FOUND');
+    }
+    res.json({ user: toUserDto(user) });
+  } catch (err) {
+    next(err);
+  }
 });

@@ -21,7 +21,10 @@ export function Footer() {
             </p>
           </div>
 
-          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-5 text-xs font-medium text-[#9BA8A0]">
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#9BA8A0]"
+          >
             <Link href="/matches/demo" className="hover:text-[#F3F7F3] transition-colors">
               Live Match Centre
             </Link>
@@ -30,6 +33,15 @@ export function Footer() {
             </Link>
             <Link href="/leaderboard" className="hover:text-[#F3F7F3] transition-colors">
               Leaderboard
+            </Link>
+            <Link href="/how-it-works" className="hover:text-[#F3F7F3] transition-colors">
+              How It Works
+            </Link>
+            <Link href="/faq" className="hover:text-[#F3F7F3] transition-colors">
+              FAQ
+            </Link>
+            <Link href="/support" className="hover:text-[#F3F7F3] transition-colors">
+              Support
             </Link>
             <Link href="/about" className="hover:text-[#F3F7F3] transition-colors">
               About

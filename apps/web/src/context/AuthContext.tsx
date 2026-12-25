@@ -11,6 +11,8 @@ interface AuthContextValue {
   login: (email: string, password: string) => Promise<AuthUser>;
   signup: (name: string, email: string, password: string) => Promise<AuthUser>;
   logout: () => void;
+  updateUser: (user: AuthUser) => void;
+  refreshUser: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
@@ -68,8 +70,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(null);
   }, []);
 
+  const updateUser = useCallback((nextUser: AuthUser) => {
+    setUser(nextUser);
+  }, []);
+
+  const refreshUser = useCallback(async () => {
+    const currentToken = token ?? localStorage.getItem('krikbuzz_token');
+    if (!currentToken) return;
+    const res = await apiFetch<{ user: AuthUser }>('/api/auth/me', { token: currentToken });
+    setUser(res.user);
+  }, [token]);
+
   return (
-    <AuthContext.Provider value={{ user, token, loading, login, signup, logout }}>
+    <AuthContext.Provider
+      value={{ user, token, loading, login, signup, logout, updateUser, refreshUser }}
+    >
       {children}
     </AuthContext.Provider>
   );

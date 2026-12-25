@@ -8,8 +8,44 @@ export interface AuthUser {
   id: string;
   email: string;
   name: string;
+  username?: string | null;
+  avatarUrl?: string | null;
+  notifyOverLocks?: boolean;
+  notifyInningsSummary?: boolean;
+  notifyRankChanges?: boolean;
   role: UserRole;
   createdAt?: string;
+}
+
+export interface AccountAchievementDTO {
+  id: string;
+  title: string;
+  description: string;
+  unlocked: boolean;
+  progressLabel: string;
+}
+
+export interface AccountPredictionDTO extends PredictionDTO {
+  matchTitle: string;
+  teamAShort: string;
+  teamBShort: string;
+}
+
+export interface AccountSummaryDTO {
+  user: AuthUser;
+  stats: {
+    totalPoints: number;
+    totalPredictions: number;
+    scoredPredictions: number;
+    exactPredictions: number;
+    closePredictions: number;
+    accuracy: number;
+    currentRank: number | null;
+    totalRankedUsers: number;
+    chatMessagesCount: number;
+  };
+  predictions: AccountPredictionDTO[];
+  achievements: AccountAchievementDTO[];
 }
 
 export interface BattingStatDTO {

@@ -3,7 +3,9 @@ import cors from 'cors';
 import helmet from 'helmet';
 import { env } from './config/env.js';
 import { authRouter } from './routes/auth.js';
+import { accountRouter } from './routes/account.js';
 import { matchesRouter } from './routes/matches.js';
+import { supportRouter } from './routes/support.js';
 import { errorHandler } from './middleware/error.js';
 
 export function createApp() {
@@ -23,7 +25,9 @@ export function createApp() {
   });
 
   app.use('/api/auth', authRouter);
+  app.use('/api/account', accountRouter);
   app.use('/api/matches', matchesRouter);
+  app.use('/api/support', supportRouter);
 
   app.use(errorHandler);
 

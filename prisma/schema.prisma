@@ -38,13 +38,18 @@ enum CommentarySource {
 }
 
 model User {
-  id           String        @id @default(cuid())
-  email        String        @unique
-  passwordHash String
-  name         String
-  role         UserRole      @default(FAN)
-  createdAt    DateTime      @default(now())
-  updatedAt    DateTime      @updatedAt
+  id                   String        @id @default(cuid())
+  email                String        @unique
+  passwordHash         String
+  name                 String
+  username             String?       @unique
+  avatarUrl            String?
+  notifyOverLocks      Boolean       @default(true)
+  notifyInningsSummary Boolean       @default(true)
+  notifyRankChanges    Boolean       @default(false)
+  role                 UserRole      @default(FAN)
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @updatedAt
 
   predictions  Prediction[]
   chatMessages ChatMessage[]
@@ -263,4 +268,19 @@ model InningsSummary {
 
   @@unique([matchId, inningsNumber])
   @@index([matchId])
+}
+
+model SupportTicket {
+  id        String   @id @default(cuid())
+  userId    String?
+  name      String
+  email     String
+  category  String
+  subject   String
+  message   String
+  status    String   @default("OPEN")
+  createdAt DateTime @default(now())
+
+  @@index([email])
+  @@index([createdAt(sort: Desc)])
 }
