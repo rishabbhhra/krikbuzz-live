@@ -19,10 +19,12 @@ export function FanChatPanel({ matchId, messages, wsStatus = 'connected', onMess
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const bottomRef = useRef<HTMLDivElement | null>(null);
+  const listRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (listRef.current) {
+      listRef.current.scrollTop = listRef.current.scrollHeight;
+    }
   }, [messages.length]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -67,7 +69,7 @@ export function FanChatPanel({ matchId, messages, wsStatus = 'connected', onMess
         <span className="text-[11px] text-[#9BA8A0]">AI Moderated • 5 msg/10s</span>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-4 py-3 space-y-2.5">
+      <div ref={listRef} className="flex-1 overflow-y-auto px-4 py-3 space-y-2.5">
         {messages.length === 0 ? (
           <div className="h-full flex items-center justify-center text-xs text-slate-500">
             No messages yet. Start the matchday banter!
@@ -90,7 +92,6 @@ export function FanChatPanel({ matchId, messages, wsStatus = 'connected', onMess
             </div>
           ))
         )}
-        <div ref={bottomRef} />
       </div>
 
       <div className="border-t border-slate-800 p-3 space-y-2">
