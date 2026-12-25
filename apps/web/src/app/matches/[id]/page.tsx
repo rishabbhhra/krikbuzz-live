@@ -327,9 +327,8 @@ export default function MatchCentrePage() {
           <Activity className="h-4 w-4 text-emerald-400" />
           <h2 className="text-sm font-bold text-white">Live Ball-by-Ball Commentary</h2>
         </div>
-        <span className="inline-flex items-center gap-1 text-[11px] text-slate-400">
-          <Sparkles className="h-3 w-3 text-lime-400" />
-          Async AI Broadcast
+        <span className="inline-flex items-center gap-1 text-[11px] text-[#9BA8A0]">
+          Ball-by-Ball
         </span>
       </div>
 
@@ -523,17 +522,16 @@ export default function MatchCentrePage() {
       )}
 
       {/* Stadium Broadcast Match Header */}
-      <section className="relative overflow-hidden rounded-2xl border border-[#1D603A]/70 bg-[#0B1711] p-5 sm:p-7 shadow-2xl space-y-5">
+      <section className="relative overflow-hidden rounded-lg border border-[#1D603A]/70 bg-[#0B1711] p-5 sm:p-6 space-y-5">
         <div className="absolute inset-0 z-0 pointer-events-none">
           <Image
             src="/images/stadium-night.jpg"
             alt=""
             fill
             sizes="(max-width: 1280px) 100vw, 1280px"
-            className="object-cover object-center opacity-25"
+            className="object-cover object-center opacity-20"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#070B09]/90 via-[#0B1711]/80 to-[#070B09]/90" />
-          <div className="absolute inset-0 stadium-floodlights" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#070B09]/92 via-[#0B1711]/85 to-[#070B09]/92" />
         </div>
         <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#9BA8A0]/15 pb-4">
           <div className="space-y-1.5">
@@ -767,7 +765,7 @@ export default function MatchCentrePage() {
       <div
         role="tablist"
         aria-label="Match centre sections"
-        className="flex items-center gap-1.5 overflow-x-auto rounded-xl stadium-surface p-1.5"
+        className="flex items-center gap-1.5 overflow-x-auto rounded-lg stadium-surface p-1.5"
       >
         {TABS.map((t) => {
           const Icon = t.icon;
@@ -798,11 +796,6 @@ export default function MatchCentrePage() {
         <div className="lg:col-span-8 space-y-6">
           {activeTab === 'overview' && (
             <>
-              <MiniCricketPitch
-                striker={activeBatters.find((b) => b.isOnStrike) ?? activeBatters[0] ?? null}
-                nonStriker={activeBatters.find((b) => !b.isOnStrike) ?? activeBatters[1] ?? null}
-                bowler={currentBowler}
-              />
               {renderScorecards()}
               <div className="rounded-xl border border-white/10 bg-[#0b121c] p-5 space-y-3">
                 <div className="flex items-center gap-2">

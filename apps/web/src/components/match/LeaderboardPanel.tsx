@@ -16,7 +16,7 @@ export function LeaderboardPanel({ entries, loading }: LeaderboardPanelProps) {
   const currentUserEntry = user ? entries.find((e) => e.userId === user.id) : null;
 
   return (
-    <div className="rounded-xl stadium-surface p-5 space-y-4">
+    <div className="rounded-lg stadium-surface p-5 space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Trophy className="h-4 w-4 text-[#B7F34A]" />

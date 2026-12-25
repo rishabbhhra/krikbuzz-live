@@ -72,7 +72,7 @@ export function PredictionPanel({
   };
 
   return (
-    <div className="rounded-xl stadium-surface p-5 space-y-4">
+    <div className="rounded-lg stadium-surface p-5 space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Target className="h-4 w-4 text-[#B7F34A]" />
@@ -107,8 +107,8 @@ export function PredictionPanel({
               key={i}
               className={`h-2.5 w-2.5 rounded-full transition-colors ${
                 i < score.ballsInOver
-                  ? 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.6)]'
-                  : 'border border-slate-600 bg-slate-950'
+                  ? 'bg-[#B7F34A]'
+                  : 'border border-[#9BA8A0]/40 bg-[#070B09]'
               }`}
             />
           ))}

@@ -21,18 +21,9 @@ body {
   font-family: var(--font-rajdhani), var(--font-inter), sans-serif;
 }
 
-/* Stadium floodlight beams + atmospheric night vignette */
-.stadium-floodlights {
-  background-image:
-    radial-gradient(circle at 12% 0%, rgba(243, 247, 243, 0.13) 0%, transparent 38%),
-    radial-gradient(circle at 88% 0%, rgba(243, 247, 243, 0.13) 0%, transparent 38%),
-    radial-gradient(ellipse 65% 45% at 50% 10%, rgba(29, 96, 58, 0.22), transparent 70%);
-}
-
 .stadium-card {
-  background-color: rgba(11, 23, 17, 0.86);
-  border: 1px solid rgba(155, 168, 160, 0.14);
-  backdrop-filter: blur(12px);
+  background-color: rgba(11, 23, 17, 0.92);
+  border: 1px solid rgba(155, 168, 160, 0.16);
 }
 
 .stadium-surface {
@@ -42,38 +33,28 @@ body {
 
 .pitch-turf-bg {
   background-color: #0B1711;
-  background-image:
-    radial-gradient(ellipse 75% 55% at 50% -10%, rgba(29, 96, 58, 0.28), transparent 70%),
-    repeating-linear-gradient(
-      90deg,
-      rgba(16, 45, 32, 0.35) 0px,
-      rgba(16, 45, 32, 0.35) 42px,
-      rgba(11, 23, 17, 0.45) 42px,
-      rgba(11, 23, 17, 0.45) 84px
-    );
 }
 
 @keyframes flashPop {
   0% {
     opacity: 0;
-    transform: translateY(4px) scale(0.94);
+    transform: translateY(2px);
   }
   15% {
     opacity: 1;
-    transform: translateY(0) scale(1.03);
+    transform: translateY(0);
   }
   85% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
   100% {
     opacity: 0;
-    transform: translateY(-2px) scale(0.98);
   }
 }
 
 .animate-flash-event {
-  animation: flashPop 2.4s ease-out forwards;
+  animation: flashPop 2.2s ease-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -83,7 +64,6 @@ body {
   }
 }
 
-/* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;

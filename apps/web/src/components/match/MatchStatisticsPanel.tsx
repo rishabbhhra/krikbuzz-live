@@ -137,14 +137,14 @@ export function MatchStatisticsPanel({
   return (
     <div className="space-y-6">
       {/* Win Probability Projection */}
-      <div className="rounded-xl border border-white/10 bg-[#0b121c] p-5 space-y-4">
+      <div className="rounded-lg stadium-surface p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Activity className="h-4 w-4 text-emerald-400" />
-            <h3 className="text-sm font-bold text-white">Win Probability Estimator</h3>
+            <Activity className="h-4 w-4 text-[#B7F34A]" />
+            <h3 className="text-sm font-bold text-[#F3F7F3]">Win Probability</h3>
           </div>
-          <span className="text-[11px] text-slate-400">
-            Live model from persisted runs, wickets &amp; overs
+          <span className="text-[11px] text-[#9BA8A0]">
+            Score, wickets &amp; overs projection
           </span>
         </div>
 
@@ -200,7 +200,7 @@ export function MatchStatisticsPanel({
       </div>
 
       {/* Over-by-Over Progression (Manhattan + Worm) */}
-      <div className="rounded-xl border border-white/10 bg-[#0b121c] p-5 space-y-3">
+      <div className="rounded-lg stadium-surface p-5 space-y-3">
         <div className="flex items-center gap-2">
           <BarChart3 className="h-4 w-4 text-emerald-400" />
           <h3 className="text-sm font-bold text-white">Over-by-Over Run Progression</h3>
@@ -210,7 +210,7 @@ export function MatchStatisticsPanel({
 
       {/* Partnership & Player Performance Comparison */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="rounded-xl border border-white/10 bg-[#0b121c] p-5 space-y-4">
+        <div className="rounded-lg stadium-surface p-5 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Users className="h-4 w-4 text-emerald-400" />
@@ -266,7 +266,7 @@ export function MatchStatisticsPanel({
           )}
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-[#0b121c] p-5 space-y-3">
+        <div className="rounded-lg stadium-surface p-5 space-y-3">
           <h3 className="text-sm font-bold text-white">Top Batters Comparison</h3>
           {batterComparison.length === 0 ? (
             <p className="text-xs text-slate-500 py-8 text-center">No batter data yet.</p>
@@ -295,7 +295,7 @@ export function MatchStatisticsPanel({
 
       {/* Wagon Wheel & Bowling Pitch Map (Honest Telemetry Status) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="rounded-xl border border-white/10 bg-[#0b121c] p-5 space-y-3">
+        <div className="rounded-lg stadium-surface p-5 space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-white">Wagon Wheel &amp; Boundary Mix</h3>
             <span className="inline-flex items-center gap-1 rounded bg-white/5 px-2 py-0.5 text-[10px] text-slate-400">
@@ -321,7 +321,7 @@ export function MatchStatisticsPanel({
           </div>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-[#0b121c] p-5 space-y-3">
+        <div className="rounded-lg stadium-surface p-5 space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-white">Bowling Pitch Map</h3>
             <span className="inline-flex items-center gap-1 rounded bg-white/5 px-2 py-0.5 text-[10px] text-slate-400">

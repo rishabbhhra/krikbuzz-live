@@ -48,15 +48,14 @@ export function AskMatchPanel({ matchId }: AskMatchPanelProps) {
   };
 
   return (
-    <div className="rounded-xl stadium-surface p-5 space-y-4">
+    <div className="rounded-lg stadium-surface p-5 space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Bot className="h-4 w-4 text-[#B7F34A]" />
           <h3 className="text-sm font-bold text-[#F3F7F3]">Ask the Match</h3>
         </div>
-        <span className="inline-flex items-center gap-1 text-[11px] text-[#B7F34A]">
-          <Sparkles className="h-3 w-3 text-[#B7F34A]" />
-          DB-Grounded AI
+        <span className="text-[11px] font-medium text-[#9BA8A0]">
+          Verified Match Facts
         </span>
       </div>
 

@@ -52,7 +52,7 @@ export function FanChatPanel({ matchId, messages, wsStatus = 'connected', onMess
   };
 
   return (
-    <div className="rounded-xl stadium-surface flex flex-col h-[380px]">
+    <div className="rounded-lg stadium-surface flex flex-col h-[380px]">
       <div className="flex items-center justify-between border-b border-[#9BA8A0]/15 px-4 py-3">
         <div className="flex items-center gap-2">
           <MessageSquare className="h-4 w-4 text-[#B7F34A]" />
