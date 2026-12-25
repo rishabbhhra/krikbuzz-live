@@ -38,7 +38,7 @@ export default function MatchesPage() {
             <Link
               key={m.id}
               href={`/matches/${m.id}`}
-              className="group rounded-xl border border-slate-800 bg-[#0d1523] p-5 space-y-4 hover:border-emerald-500/50 transition-colors"
+              className="group rounded-2xl border border-white/10 pitch-turf-bg p-6 space-y-4 hover:border-emerald-500/50 transition-all shadow-xl"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-medium text-slate-400">{m.tournament}</span>

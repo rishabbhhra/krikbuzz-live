@@ -13,7 +13,7 @@ export default function AboutPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="rounded-xl border border-slate-800 bg-[#0d1523] p-5 space-y-2">
+        <div className="rounded-2xl border border-white/10 bg-[#0b121c] p-6 space-y-2">
           <Radio className="h-5 w-5 text-emerald-400" />
           <h2 className="text-base font-semibold text-white">WebSocket Replay &amp; Deduplication</h2>
           <p className="text-xs text-slate-400 leading-relaxed">
@@ -23,7 +23,7 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-[#0d1523] p-5 space-y-2">
+        <div className="rounded-2xl border border-white/10 bg-[#0b121c] p-6 space-y-2">
           <Database className="h-5 w-5 text-emerald-400" />
           <h2 className="text-base font-semibold text-white">Normalized PostgreSQL &amp; Prisma</h2>
           <p className="text-xs text-slate-400 leading-relaxed">
@@ -32,7 +32,7 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-[#0d1523] p-5 space-y-2">
+        <div className="rounded-2xl border border-white/10 bg-[#0b121c] p-6 space-y-2">
           <Cpu className="h-5 w-5 text-emerald-400" />
           <h2 className="text-base font-semibold text-white">Non-Blocking AI &amp; Guardrails</h2>
           <p className="text-xs text-slate-400 leading-relaxed">
@@ -42,7 +42,7 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-[#0d1523] p-5 space-y-2">
+        <div className="rounded-2xl border border-white/10 bg-[#0b121c] p-6 space-y-2">
           <ShieldCheck className="h-5 w-5 text-emerald-400" />
           <h2 className="text-base font-semibold text-white">Security &amp; Moderation</h2>
           <p className="text-xs text-slate-400 leading-relaxed">

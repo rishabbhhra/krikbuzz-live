@@ -52,7 +52,7 @@ export default function SignupPage() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-16">
-      <div className="rounded-xl border border-slate-800 bg-[#0d1523] p-6 sm:p-8 shadow-xl space-y-6">
+      <div className="rounded-2xl border border-white/10 bg-[#0b121c] p-6 sm:p-8 shadow-2xl space-y-6">
         <div className="space-y-1">
           <h1 className="text-2xl font-bold text-white">Create Fan Account</h1>
           <p className="text-sm text-slate-400">
