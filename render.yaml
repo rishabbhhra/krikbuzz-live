@@ -44,4 +44,3 @@ databases:
   - name: krikbuzz-live-db
     plan: free
     databaseName: krikbuzz_live
-    user: postgres
