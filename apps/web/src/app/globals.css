@@ -35,6 +35,17 @@ body {
   background-color: #0B1711;
 }
 
+.broadcast-pitch-bg {
+  background-color: #070B09;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(16, 45, 32, 0.22) 0px,
+    rgba(16, 45, 32, 0.22) 56px,
+    rgba(7, 11, 9, 0.22) 56px,
+    rgba(7, 11, 9, 0.22) 112px
+  );
+}
+
 @keyframes flashPop {
   0% {
     opacity: 0;
