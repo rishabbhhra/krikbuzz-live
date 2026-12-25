@@ -139,9 +139,14 @@ export default function HomePage() {
           <div className="rounded-xl border border-slate-800 bg-[#0d1523] p-6 shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-800 pb-4">
               <div>
-                <span className="text-xs font-medium uppercase tracking-wider text-slate-400">
-                  {match?.tournament || 'Krikbuzz Champions Trophy 2026'}
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-medium uppercase tracking-wider text-slate-400">
+                    {match?.tournament || 'Krikbuzz Champions Trophy 2026'}
+                  </span>
+                  <span className="rounded bg-slate-800 border border-slate-700 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-slate-300">
+                    Simulated Demo
+                  </span>
+                </div>
                 <h2 className="text-base font-semibold text-white mt-0.5">
                   {match?.title || 'India vs Australia — T20 Showdown'}
                 </h2>

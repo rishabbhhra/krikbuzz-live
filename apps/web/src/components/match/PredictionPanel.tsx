@@ -101,6 +101,11 @@ export function PredictionPanel({
           <p className="text-xs text-slate-400">
             Sign in to predict runs in Over {targetOver} and earn leaderboard points (10 pts exact, 3 pts adjacent).
           </p>
+          <p className="text-[11px] text-slate-500">
+            {isCurrentOverLocked
+              ? `Deadline: ${6 - score.ballsInOver} legal ball(s) left in Over ${score.overs + 1} before Over ${targetOver} locks.`
+              : `Deadline: Locks as soon as Over ${targetOver} begins.`}
+          </p>
           <Link
             href="/login"
             className="inline-block rounded-md bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500"
@@ -131,9 +136,16 @@ export function PredictionPanel({
         </div>
       ) : (
         <div className="space-y-2.5">
-          <p className="text-xs text-slate-400">
-            Predict total runs in <strong className="text-slate-200">Innings {score.inningsNumber}, Over {targetOver}</strong>:
-          </p>
+          <div className="space-y-0.5">
+            <p className="text-xs text-slate-400">
+              Predict total runs in <strong className="text-slate-200">Innings {score.inningsNumber}, Over {targetOver}</strong>:
+            </p>
+            <p className="text-[11px] text-slate-500">
+              {isCurrentOverLocked
+                ? `Deadline: ${6 - score.ballsInOver} legal ball(s) left in Over ${score.overs + 1} before Over ${targetOver} locks.`
+                : `Deadline: Locks on the first delivery of Over ${targetOver}.`}
+            </p>
+          </div>
           <div className="grid grid-cols-3 gap-2">
             {BUCKET_OPTIONS.map((opt) => (
               <button

@@ -40,12 +40,19 @@ export default function MatchesPage() {
               href={`/matches/${m.id}`}
               className="group rounded-xl border border-slate-800 bg-[#0d1523] p-5 space-y-4 hover:border-emerald-500/50 transition-colors"
             >
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-medium text-slate-400">{m.tournament}</span>
-                <span className="inline-flex items-center gap-1.5 rounded bg-emerald-500/15 border border-emerald-500/40 px-2 py-0.5 text-[11px] font-bold text-emerald-400">
-                  <Radio className="h-3 w-3 animate-pulse" />
-                  {m.status}
-                </span>
+                <div className="flex items-center gap-1.5">
+                  {m.id === 'demo' && (
+                    <span className="rounded bg-slate-800 border border-slate-700 px-1.5 py-0.5 text-[10px] font-medium uppercase text-slate-300">
+                      Simulated
+                    </span>
+                  )}
+                  <span className="inline-flex items-center gap-1.5 rounded bg-emerald-500/15 border border-emerald-500/40 px-2 py-0.5 text-[11px] font-bold text-emerald-400">
+                    <Radio className="h-3 w-3 animate-pulse" />
+                    {m.status}
+                  </span>
+                </div>
               </div>
 
               <div>

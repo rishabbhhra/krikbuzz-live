@@ -10,10 +10,11 @@ import { ApiError, apiFetch } from '@/lib/api';
 interface FanChatPanelProps {
   matchId: string;
   messages: ChatMessageDTO[];
+  wsStatus?: 'connecting' | 'connected' | 'reconnecting' | 'disconnected';
   onMessageSent?: (msg: ChatMessageDTO) => void;
 }
 
-export function FanChatPanel({ matchId, messages, onMessageSent }: FanChatPanelProps) {
+export function FanChatPanel({ matchId, messages, wsStatus = 'connected', onMessageSent }: FanChatPanelProps) {
   const { user } = useAuth();
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
@@ -56,6 +57,12 @@ export function FanChatPanel({ matchId, messages, onMessageSent }: FanChatPanelP
         <div className="flex items-center gap-2">
           <MessageSquare className="h-4 w-4 text-emerald-400" />
           <h3 className="text-sm font-semibold text-white">Live Fan Chat</h3>
+          <span
+            className={`h-2 w-2 rounded-full ${
+              wsStatus === 'connected' ? 'bg-emerald-400' : 'bg-amber-400 animate-pulse'
+            }`}
+            title={`WebSocket: ${wsStatus}`}
+          />
         </div>
         <span className="text-[11px] text-slate-400">AI Moderated • 5 msg/10s</span>
       </div>

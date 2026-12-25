@@ -67,6 +67,7 @@ export default function MatchCentrePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [wsStatus, setWsStatus] = useState<WsStatus>('connecting');
+  const [latestSeq, setLatestSeq] = useState<number>(0);
   const [replayedNotice, setReplayedNotice] = useState<number | null>(null);
 
   const lastSeqRef = useRef<number>(0);
@@ -104,6 +105,7 @@ export default function MatchCentrePage() {
 
       const maxBallSeq = ballsRes.balls[ballsRes.balls.length - 1]?.seq ?? matchRes.match.latestSeq ?? 0;
       lastSeqRef.current = maxBallSeq;
+      setLatestSeq(maxBallSeq);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load match data.');
     } finally {
@@ -160,6 +162,7 @@ export default function MatchCentrePage() {
           if (data.type === 'ball') {
             if (data.seq <= lastSeqRef.current) return;
             lastSeqRef.current = data.seq;
+            setLatestSeq(data.seq);
 
             setScore(data.score);
             if (data.battingStats) setBattingStats(data.battingStats);
@@ -286,6 +289,11 @@ export default function MatchCentrePage() {
               <span className="font-semibold text-emerald-400 uppercase tracking-wider">
                 {match.tournament}
               </span>
+              {match.id === 'demo' && (
+                <span className="rounded bg-slate-800 border border-slate-700 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-slate-300">
+                  Simulated Demo Match
+                </span>
+              )}
               <span>•</span>
               <span className="inline-flex items-center gap-1">
                 <MapPin className="h-3.5 w-3.5" />
@@ -305,7 +313,12 @@ export default function MatchCentrePage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            {latestSeq > 0 && (
+              <span className="rounded border border-slate-800 bg-slate-900/80 px-2 py-1 font-mono text-[11px] text-slate-300">
+                seq #{latestSeq}
+              </span>
+            )}
             {replayedNotice !== null && (
               <span className="rounded bg-sky-500/15 border border-sky-500/30 px-2.5 py-1 text-[11px] font-medium text-sky-300">
                 Recovered {replayedNotice} missed ball(s)
@@ -348,6 +361,19 @@ export default function MatchCentrePage() {
                   ({score.oversDisplay} / {score.maxOvers} ov)
                 </span>
               </div>
+              {reversedBalls[0] && (
+                <div className="pt-1 text-xs text-slate-400">
+                  Latest ball ({reversedBalls[0].overNumber - 1}.{reversedBalls[0].ballNumber}):{' '}
+                  <span className="text-slate-200 font-medium">
+                    {reversedBalls[0].bowlerName} to {reversedBalls[0].batterName} —{' '}
+                    {reversedBalls[0].isWicket
+                      ? `WICKET (${reversedBalls[0].wicketType})`
+                      : reversedBalls[0].extraType !== 'NONE'
+                      ? `${reversedBalls[0].totalRuns} (${reversedBalls[0].extraType})`
+                      : `${reversedBalls[0].totalRuns} run(s)`}
+                  </span>
+                </div>
+              )}
             </div>
 
             <div className="md:col-span-6 flex flex-wrap md:justify-end gap-4 sm:gap-6">
@@ -644,6 +670,7 @@ export default function MatchCentrePage() {
           <FanChatPanel
             matchId={matchId}
             messages={chatMessages}
+            wsStatus={wsStatus}
             onMessageSent={(msg) =>
               setChatMessages((prev) => (prev.some((m) => m.id === msg.id) ? prev : [...prev, msg]))
             }
