@@ -94,7 +94,35 @@ npm run test --workspace=@krikbuzz/web
 
 # 50-client concurrent WebSocket + missed-ball replay test
 npm run test:ws
+
+# 2-instance Redis Pub/Sub WebSocket test (G1)
+npm run test:g1
+
+# Live E2E evaluator suite (requires running API + Postgres + Redis)
+npm run test:e2e
 ```
+
+## Feature Status
+
+| Feature | Status | Notes |
+|---|---|---|
+| M1: Auth & RBAC (`FAN` / `ADMIN`) | Complete | JWT + bcrypt, server-enforced roles, fail-fast production `JWT_SECRET` check |
+| M2: Live Feed & Cricket Scoring | Complete | Monotonic `seq`, legal vs. wide/no-ball overs, maidens, wickets, innings transitions |
+| M3: Realtime WebSocket & Replay | Complete | `/ws?matchId=demo&since=<seq>`, race-safe replay + live-event buffering |
+| M4: Over Predictions & Leaderboard | Complete | `0-5`, `6-10`, `11+` buckets, over-start lock, `10`/`3`/`0` scoring, top-3 podium |
+| M5: Fan Chat, Rate Limit & Moderation | Complete | 5 msgs / 10s rate limit (`429`), AI + deterministic moderation (`422`) |
+| M6: AI Commentary & Ask the Match | Complete | Non-blocking commentary, DB-grounded Q&A, 30-question eval, deterministic fallbacks |
+| M7: Product Quality & Responsive UI | Complete | Dark cricket-ground UI, skeletons, empty/error states, keyboard & ARIA labels |
+| G1: Multi-Instance WS via Redis Pub/Sub | Complete | `match-events` Pub/Sub + Redis simulator leader lock (`test:g1` verified) |
+| G2: AI Innings Summary (3 Highlights) | Complete | Persisted `InningsSummary` + async `innings_summary` WS broadcast & UI card |
+
+## AI Usage Log
+
+- **Development Assistance**: AI coding assistance (Antigravity / Gemini) was used to scaffold the monorepo, Prisma schema, Express/WebSocket services, Next.js UI, automated test suites, and engineering documentation. All code was built, migrated, and verified locally via `npm run build`, unit/integration tests, 50-client WebSocket tests, and live E2E tests.
+- **Runtime AI Integration**: Google Gemini (`gemini-2.0-flash` via `AIProvider` in `apps/api/src/services/aiService.ts`) powers:
+  1. Async per-delivery ball commentary (post-broadcast, non-blocking).
+  2. Semantic chat moderation (alongside deterministic profanity/threat filters).
+  3. Natural-language phrasing for **Ask the Match** and **Innings Summary (3 Highlights)** strictly from PostgreSQL-verified facts, with deterministic fallbacks when `GEMINI_API_KEY` is unset.
 
 ## Known Limitations
 
