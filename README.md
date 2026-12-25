@@ -2,6 +2,13 @@
 
 Krikbuzz Live is a production-oriented real-time cricket match centre featuring an automated backend ball simulator, resilient WebSocket delivery with missed-ball replay, over-by-over fan predictions, a live leaderboard, AI-moderated fan chat, and database-grounded **Ask the Match** Q&A.
 
+## Live Deployment
+
+- **Live Web App (Vercel)**: https://krikbuzz-live-sooty.vercel.app
+- **Live Match Centre (`demo`)**: https://krikbuzz-live-sooty.vercel.app/matches/demo
+- **Live Backend API (Render)**: https://krikbuzz-live-api-vn3v.onrender.com/api/health
+- **Live WebSocket**: `wss://krikbuzz-live-api-vn3v.onrender.com/ws?matchId=demo&since=0`
+
 ## Features
 
 - **Always-Live Match Simulator (`demo`)**: Generates realistic cricket deliveries every 3 seconds in the backend, handling legal vs. illegal deliveries (wides/no-balls), wickets, strike rotation, bowler changes, innings transitions, and infinite match looping with monotonically increasing sequence numbers.
@@ -41,9 +48,12 @@ flowchart LR
 ## Documentation
 
 - [API Documentation](docs/API.md)
-- [Architecture & Scalability (100k Concurrent Users)](docs/ARCHITECTURE.md)
+- [Architecture, Data Model & Trade-Offs](docs/ARCHITECTURE.md)
+- [AI Design & Evaluation Dataset](docs/AI_DESIGN.md)
 - [Database Schema & ER Diagram](docs/DATABASE.md)
+- [Failure Analysis](docs/FAILURE_ANALYSIS.md)
 - [Technical Walkthrough](docs/WALKTHROUGH.md)
+- [Final Engineering Audit](docs/FINAL_AUDIT.md)
 
 ## Quick Start (Docker Compose)
 
