@@ -72,9 +72,30 @@ export default function LeaderboardPage() {
   const currentUserEntry = user ? entries.find((e) => e.userId === user.id) : null;
 
   const podiumMeta = [
-    { rank: 1, title: '1st Place', border: 'border-t-2 border-t-amber-400', badge: 'text-amber-300 border-amber-400/35 bg-amber-400/10' },
-    { rank: 2, title: '2nd Place', border: 'border-t-2 border-t-slate-300', badge: 'text-slate-200 border-slate-400/35 bg-slate-400/10' },
-    { rank: 3, title: '3rd Place', border: 'border-t-2 border-t-amber-700', badge: 'text-amber-500 border-amber-700/35 bg-amber-700/10' },
+    {
+      rank: 1,
+      label: '01 / FIRST',
+      cardClass: 'border-t-2 border-t-[#B7F34A] border-[#1D603A]/80 bg-[#0D1C14]/90',
+      labelClass: 'text-[#B7F34A]',
+      pointsClass: 'text-3xl text-[#B7F34A]',
+      barClass: 'bg-[#B7F34A]',
+    },
+    {
+      rank: 2,
+      label: '02 / SECOND',
+      cardClass: 'border-t-2 border-t-[#9BA8A0]/50',
+      labelClass: 'text-[#F3F7F3]/85',
+      pointsClass: 'text-2xl text-[#F3F7F3]',
+      barClass: 'bg-[#1D603A]',
+    },
+    {
+      rank: 3,
+      label: '03 / THIRD',
+      cardClass: 'border-t-2 border-t-[#1D603A]',
+      labelClass: 'text-[#9BA8A0]',
+      pointsClass: 'text-2xl text-[#F3F7F3]',
+      barClass: 'bg-[#1D603A]',
+    },
   ];
 
   return (
@@ -175,14 +196,14 @@ export default function LeaderboardPage() {
                 return (
                   <div
                     key={meta.rank}
-                    className={`rounded-lg stadium-surface p-4 space-y-3 ${meta.border}`}
+                    className={`rounded-md stadium-surface p-4 flex flex-col justify-between gap-4 ${meta.cardClass}`}
                   >
-                    <div className="flex items-center justify-between">
-                      <span className={`rounded border px-2 py-0.5 text-[11px] font-medium ${meta.badge}`}>
-                        {meta.title}
+                    <div className="flex items-baseline justify-between border-b border-[#9BA8A0]/12 pb-2.5">
+                      <span className={`text-[11px] font-semibold tracking-wider tabular-nums ${meta.labelClass}`}>
+                        {meta.label}
                       </span>
                       {entry && (
-                        <span className="text-xs tabular-nums text-[#9BA8A0]">
+                        <span className="text-[11px] tabular-nums text-[#9BA8A0]">
                           {entry.correctPredictions}/{entry.totalPredictions} exact
                         </span>
                       )}
@@ -190,32 +211,32 @@ export default function LeaderboardPage() {
 
                     {entry ? (
                       <>
-                        <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-baseline justify-between gap-3">
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#1D603A] bg-[#102D20] text-xs font-semibold text-[#F3F7F3]">
+                            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-[#1D603A]/70 bg-[#102D20]/80 text-[11px] font-semibold text-[#F3F7F3]">
                               {getInitials(entry.userName)}
                             </div>
-                            <div className="truncate text-sm font-semibold text-[#F3F7F3]">
+                            <div className={`truncate font-semibold text-[#F3F7F3] ${meta.rank === 1 ? 'text-base' : 'text-sm'}`}>
                               {entry.userName}
                               {isMe && <span className="ml-1.5 text-xs font-medium text-[#B7F34A]">(You)</span>}
                             </div>
                           </div>
-                          <div className="text-right shrink-0">
-                            <span className="font-heading text-2xl font-semibold tabular-nums text-[#B7F34A]">
+                          <div className="text-right shrink-0 flex items-baseline gap-1">
+                            <span className={`font-heading font-semibold tabular-nums leading-none ${meta.pointsClass}`}>
                               {entry.totalPoints}
                             </span>
-                            <span className="text-xs text-[#9BA8A0] ml-1">pts</span>
+                            <span className="text-[11px] text-[#9BA8A0]">pts</span>
                           </div>
                         </div>
 
-                        <div className="space-y-1">
+                        <div className="space-y-1.5">
                           <div className="flex justify-between text-[11px] text-[#9BA8A0]">
                             <span>Accuracy</span>
                             <span className="font-medium tabular-nums text-[#F3F7F3]">{entry.accuracy}%</span>
                           </div>
-                          <div className="h-1.5 w-full rounded-full bg-[#070B09] overflow-hidden">
+                          <div className="h-1 w-full rounded-full bg-[#070B09] overflow-hidden">
                             <div
-                              className="h-full bg-[#1D603A]"
+                              className={`h-full ${meta.barClass}`}
                               style={{ width: `${Math.min(100, entry.accuracy)}%` }}
                             />
                           </div>
