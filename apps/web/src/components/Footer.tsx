@@ -12,7 +12,7 @@ export function Footer() {
             <span>KRIKBUZZ <span className="text-[#B7F34A]">LIVE</span></span>
           </div>
           <p className="text-[#9BA8A0]/80">
-            The Stadium is the Atmosphere. The Game is the Experience. The Data is the Intelligence.
+            Live cricket scores, ball-by-ball commentary, over predictions, and match analytics.
           </p>
         </div>
 
@@ -27,12 +27,12 @@ export function Footer() {
             Leaderboard
           </Link>
           <Link href="/about" className="hover:text-[#B7F34A] transition-colors">
-            Architecture
+            About
           </Link>
         </div>
 
         <div className="md:text-right text-[#9BA8A0]/70">
-          PostgreSQL • Redis Pub/Sub • WebSocket Replay • Gemini AI
+          Krikbuzz Live • Matchday Platform
         </div>
       </div>
     </footer>
