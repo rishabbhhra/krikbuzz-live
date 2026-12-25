@@ -72,9 +72,9 @@ export default function LeaderboardPage() {
   const currentUserEntry = user ? entries.find((e) => e.userId === user.id) : null;
 
   const podiumMeta = [
-    { rank: 1, title: '1st Place', border: 'border-t-2 border-t-amber-400', badge: 'text-amber-300 border-amber-400/40 bg-amber-400/10' },
-    { rank: 2, title: '2nd Place', border: 'border-t-2 border-t-slate-300', badge: 'text-slate-200 border-slate-400/40 bg-slate-400/10' },
-    { rank: 3, title: '3rd Place', border: 'border-t-2 border-t-amber-700', badge: 'text-amber-500 border-amber-700/40 bg-amber-700/10' },
+    { rank: 1, title: '1st Place', border: 'border-t-2 border-t-amber-400', badge: 'text-amber-300 border-amber-400/35 bg-amber-400/10' },
+    { rank: 2, title: '2nd Place', border: 'border-t-2 border-t-slate-300', badge: 'text-slate-200 border-slate-400/35 bg-slate-400/10' },
+    { rank: 3, title: '3rd Place', border: 'border-t-2 border-t-amber-700', badge: 'text-amber-500 border-amber-700/35 bg-amber-700/10' },
   ];
 
   return (
@@ -89,38 +89,38 @@ export default function LeaderboardPage() {
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 1024px"
-              className="object-cover object-center opacity-35"
+              className="object-cover object-center opacity-30"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#070B09]/92 via-[#0B1711]/80 to-[#070B09]/85" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#070B09]/92 via-[#0B1711]/82 to-[#070B09]/88" />
           </div>
 
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
-            <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-[#B7F34A]">
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#B7F34A]">
                 <Trophy className="h-3.5 w-3.5" />
-                Krikbuzz Champions Trophy • Match Standings
+                <span>Krikbuzz Champions Trophy · Match Standings</span>
               </div>
-              <h1 className="font-score text-3xl sm:text-4xl font-bold uppercase tracking-wide text-[#F3F7F3]">
+              <h1 className="font-heading text-2xl sm:text-3xl font-semibold tracking-tight text-[#F3F7F3] leading-tight">
                 Prediction Leaderboard
               </h1>
-              <p className="text-xs text-[#9BA8A0]">
-                Exact over bucket: <strong className="text-[#F3F7F3]">10 pts</strong> · Adjacent bucket:{' '}
-                <strong className="text-[#F3F7F3]">3 pts</strong> · Tie-break: exact calls, then fewer overs.
+              <p className="text-xs sm:text-sm text-[#9BA8A0] leading-relaxed">
+                Exact over bucket: <span className="font-medium text-[#F3F7F3]">10 pts</span> · Adjacent bucket:{' '}
+                <span className="font-medium text-[#F3F7F3]">3 pts</span> · Tie-break: exact calls, then fewer overs.
               </p>
             </div>
 
             <div className="flex items-center gap-3 shrink-0">
               {currentUserEntry && (
                 <div className="rounded-md border border-[#1D603A] bg-[#070B09]/80 px-3.5 py-2 text-xs">
-                  <div className="text-[10px] uppercase tracking-wider text-[#9BA8A0]">Your Rank</div>
-                  <div className="font-score text-lg font-bold text-[#B7F34A] leading-tight">
-                    #{currentUserEntry.rank} • {currentUserEntry.totalPoints} pts
+                  <div className="text-[11px] font-medium text-[#9BA8A0]">Your Rank</div>
+                  <div className="font-heading text-base font-semibold tabular-nums text-[#B7F34A] leading-snug">
+                    #{currentUserEntry.rank} · {currentUserEntry.totalPoints} pts
                   </div>
                 </div>
               )}
               <Link
                 href="/matches/demo"
-                className="rounded-md bg-[#B7F34A] px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#070B09] hover:bg-[#c8f76e] transition-colors"
+                className="rounded-md bg-[#B7F34A] px-4 py-2.5 text-xs font-semibold text-[#070B09] hover:bg-[#c8f76e] transition-colors"
               >
                 Match Centre →
               </Link>
@@ -144,7 +144,7 @@ export default function LeaderboardPage() {
             <button
               type="button"
               onClick={() => void loadLeaderboard()}
-              className="inline-flex items-center gap-2 rounded-md bg-[#B7F34A] px-4 py-2 text-xs font-bold text-[#070B09]"
+              className="inline-flex items-center gap-2 rounded-md bg-[#B7F34A] px-4 py-2 text-xs font-semibold text-[#070B09]"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Retry
@@ -152,13 +152,15 @@ export default function LeaderboardPage() {
           </div>
         ) : entries.length === 0 ? (
           <div className="rounded-lg stadium-surface p-10 text-center space-y-3">
-            <h2 className="text-sm font-bold text-[#F3F7F3]">No Scored Predictions Yet</h2>
-            <p className="text-xs text-[#9BA8A0] max-w-md mx-auto">
+            <h2 className="font-heading text-base font-semibold text-[#F3F7F3]">
+              No Scored Predictions Yet
+            </h2>
+            <p className="text-xs text-[#9BA8A0] max-w-md mx-auto leading-relaxed">
               Standings populate automatically once an over finishes with submitted fan predictions.
             </p>
             <Link
               href="/matches/demo"
-              className="inline-block rounded-md bg-[#B7F34A] px-4 py-2 text-xs font-bold text-[#070B09]"
+              className="inline-block rounded-md bg-[#B7F34A] px-4 py-2 text-xs font-semibold text-[#070B09]"
             >
               Predict Next Over
             </Link>
@@ -176,11 +178,11 @@ export default function LeaderboardPage() {
                     className={`rounded-lg stadium-surface p-4 space-y-3 ${meta.border}`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className={`rounded border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${meta.badge}`}>
+                      <span className={`rounded border px-2 py-0.5 text-[11px] font-medium ${meta.badge}`}>
                         {meta.title}
                       </span>
                       {entry && (
-                        <span className="font-mono text-[11px] text-[#9BA8A0]">
+                        <span className="text-xs tabular-nums text-[#9BA8A0]">
                           {entry.correctPredictions}/{entry.totalPredictions} exact
                         </span>
                       )}
@@ -190,26 +192,26 @@ export default function LeaderboardPage() {
                       <>
                         <div className="flex items-center justify-between gap-3">
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#1D603A] bg-[#102D20] text-xs font-bold text-[#F3F7F3]">
+                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#1D603A] bg-[#102D20] text-xs font-semibold text-[#F3F7F3]">
                               {getInitials(entry.userName)}
                             </div>
-                            <div className="truncate text-sm font-bold text-[#F3F7F3]">
+                            <div className="truncate text-sm font-semibold text-[#F3F7F3]">
                               {entry.userName}
-                              {isMe && <span className="ml-1 text-[10px] text-[#B7F34A]">(You)</span>}
+                              {isMe && <span className="ml-1.5 text-xs font-medium text-[#B7F34A]">(You)</span>}
                             </div>
                           </div>
                           <div className="text-right shrink-0">
-                            <span className="font-score text-2xl font-bold tabular-nums text-[#B7F34A]">
+                            <span className="font-heading text-2xl font-semibold tabular-nums text-[#B7F34A]">
                               {entry.totalPoints}
                             </span>
-                            <span className="text-[10px] uppercase text-[#9BA8A0] ml-1">pts</span>
+                            <span className="text-xs text-[#9BA8A0] ml-1">pts</span>
                           </div>
                         </div>
 
                         <div className="space-y-1">
-                          <div className="flex justify-between text-[10px] text-[#9BA8A0]">
+                          <div className="flex justify-between text-[11px] text-[#9BA8A0]">
                             <span>Accuracy</span>
-                            <span className="font-mono text-[#F3F7F3]">{entry.accuracy}%</span>
+                            <span className="font-medium tabular-nums text-[#F3F7F3]">{entry.accuracy}%</span>
                           </div>
                           <div className="h-1.5 w-full rounded-full bg-[#070B09] overflow-hidden">
                             <div
@@ -229,11 +231,11 @@ export default function LeaderboardPage() {
 
             {/* Full Standings Table */}
             <section className="rounded-lg stadium-surface overflow-hidden">
-              <div className="flex items-center justify-between border-b border-[#9BA8A0]/15 px-4 py-3 text-xs">
-                <span className="font-bold uppercase tracking-wider text-[#F3F7F3]">
+              <div className="flex items-center justify-between border-b border-[#9BA8A0]/15 px-4 py-3">
+                <h2 className="font-heading text-sm font-semibold text-[#F3F7F3]">
                   Official Standings
-                </span>
-                <span className="font-mono text-[11px] text-[#9BA8A0]">
+                </h2>
+                <span className="text-xs tabular-nums text-[#9BA8A0]">
                   {entries.length} predictor{entries.length === 1 ? '' : 's'}
                 </span>
               </div>
@@ -241,14 +243,14 @@ export default function LeaderboardPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#9BA8A0]/15 bg-[#070B09]/50 text-[10px] font-bold uppercase tracking-wider text-[#9BA8A0]">
+                    <tr className="border-b border-[#9BA8A0]/15 bg-[#070B09]/50 text-[11px] font-medium text-[#9BA8A0]">
                       <th className="py-2.5 pl-4 pr-2 w-12">Pos</th>
-                      <th className="py-2.5 px-2 w-12 text-center">Mv</th>
+                      <th className="py-2.5 px-2 w-12 text-center">Move</th>
                       <th className="py-2.5 px-3">Predictor</th>
                       <th className="py-2.5 px-3 text-right">Exact</th>
                       <th className="py-2.5 px-3 text-right hidden sm:table-cell">Overs</th>
-                      <th className="py-2.5 px-3 text-right">Acc</th>
-                      <th className="py-2.5 pl-3 pr-4 text-right">Pts</th>
+                      <th className="py-2.5 px-3 text-right">Accuracy</th>
+                      <th className="py-2.5 pl-3 pr-4 text-right">Points</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#9BA8A0]/10">
@@ -262,17 +264,17 @@ export default function LeaderboardPage() {
                             isMe ? 'bg-[#102D20]/60' : 'hover:bg-[#102D20]/30'
                           }`}
                         >
-                          <td className="py-2.5 pl-4 pr-2 font-mono font-bold tabular-nums text-[#F3F7F3]">
+                          <td className="py-3 pl-4 pr-2 font-semibold tabular-nums text-[#F3F7F3]">
                             {entry.rank}
                           </td>
-                          <td className="py-2.5 px-2 text-center font-mono text-[11px]">
+                          <td className="py-3 px-2 text-center tabular-nums text-[11px]">
                             {delta > 0 ? (
-                              <span className="inline-flex items-center gap-0.5 text-[#B7F34A] font-bold">
+                              <span className="inline-flex items-center gap-0.5 text-[#B7F34A] font-semibold">
                                 <ArrowUp className="h-3 w-3" />
                                 {delta}
                               </span>
                             ) : delta < 0 ? (
-                              <span className="inline-flex items-center gap-0.5 text-[#FF4545] font-bold">
+                              <span className="inline-flex items-center gap-0.5 text-[#FF4545] font-semibold">
                                 <ArrowDown className="h-3 w-3" />
                                 {Math.abs(delta)}
                               </span>
@@ -280,31 +282,31 @@ export default function LeaderboardPage() {
                               <span className="text-[#9BA8A0]/60">—</span>
                             )}
                           </td>
-                          <td className="py-2.5 px-3 font-medium text-[#F3F7F3]">
-                            <div className="flex items-center gap-2">
-                              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded border border-[#1D603A] bg-[#102D20] text-[10px] font-bold text-[#F3F7F3]">
+                          <td className="py-3 px-3 font-medium text-[#F3F7F3]">
+                            <div className="flex items-center gap-2.5">
+                              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded border border-[#1D603A] bg-[#102D20] text-[10px] font-semibold text-[#F3F7F3]">
                                 {getInitials(entry.userName)}
                               </span>
                               <span>
                                 {entry.userName}
                                 {isMe && (
-                                  <span className="ml-1.5 text-[10px] font-semibold text-[#B7F34A]">
+                                  <span className="ml-1.5 text-[11px] font-medium text-[#B7F34A]">
                                     (You)
                                   </span>
                                 )}
                               </span>
                             </div>
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#F3F7F3]">
+                          <td className="py-3 px-3 text-right tabular-nums text-[#F3F7F3]">
                             {entry.correctPredictions}
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#9BA8A0] hidden sm:table-cell">
+                          <td className="py-3 px-3 text-right tabular-nums text-[#9BA8A0] hidden sm:table-cell">
                             {entry.totalPredictions}
                           </td>
-                          <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#9BA8A0]">
+                          <td className="py-3 px-3 text-right tabular-nums text-[#9BA8A0]">
                             {entry.accuracy}%
                           </td>
-                          <td className="py-2.5 pl-3 pr-4 text-right font-score text-lg font-bold tabular-nums text-[#B7F34A]">
+                          <td className="py-3 pl-3 pr-4 text-right font-heading text-sm font-semibold tabular-nums text-[#B7F34A]">
                             {entry.totalPoints}
                           </td>
                         </tr>
