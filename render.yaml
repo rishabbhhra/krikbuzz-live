@@ -3,7 +3,7 @@ services:
     name: krikbuzz-live-api
     runtime: node
     plan: free
-    buildCommand: npm install && npm run prisma:generate && npm run build --workspace=@krikbuzz/shared && npm run build --workspace=@krikbuzz/api
+    buildCommand: npm install --include=dev && npm run prisma:generate && npm run build --workspace=@krikbuzz/shared && npm run build --workspace=@krikbuzz/api
     startCommand: npx prisma migrate deploy --schema=prisma/schema.prisma && npx tsx prisma/seed.ts && npm run start --workspace=@krikbuzz/api
     healthCheckPath: /api/health
     envVars:
