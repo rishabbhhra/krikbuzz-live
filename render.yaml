@@ -17,7 +17,7 @@ services:
           property: connectionString
       - key: REDIS_URL
         fromService:
-          type: redis
+          type: keyvalue
           name: krikbuzz-live-redis
           property: connectionString
       - key: JWT_SECRET
@@ -35,7 +35,7 @@ services:
       - key: SIMULATOR_AUTO_START
         value: "true"
 
-  - type: redis
+  - type: keyvalue
     name: krikbuzz-live-redis
     plan: free
     ipAllowList: []
